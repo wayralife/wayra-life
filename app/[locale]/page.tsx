@@ -4,7 +4,8 @@ import { pageMetadata, localizedUrl, SITE_NAME, SITE_URL } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getShopCategories } from "@/lib/products";
+import { getShopCategories, getShopProducts } from "@/lib/products";
+import ProductCard from "@/components/ProductCard";
 import { getContentBlock } from "@/lib/content";
 
 interface HomeStory {
@@ -99,7 +100,11 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   const t = await getTranslations("home");
-  const categories = await getShopCategories(locale);
+  const [categories, allProducts] = await Promise.all([
+    getShopCategories(locale),
+    getShopProducts(locale),
+  ]);
+  const featuredProducts = allProducts.slice(0, 8);
   const [hero, story, textilesStory] = await Promise.all([
     getContentBlock<HomeHero>("home_hero", locale),
     getContentBlock<HomeStory>("home_story", locale),
@@ -244,6 +249,26 @@ export default async function HomePage({
       </div>
 
       {story?.body && <StorySection story={story} />}
+
+      {featuredProducts.length > 0 && (
+        <section className="border-t border-black/10">
+          <div className="mx-auto max-w-6xl px-4 py-16">
+            <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="text-3xl font-semibold tracking-tight">
+                {t("collectionTitle")}
+              </h2>
+              <Link href="/shop" className="text-sm underline">
+                {t("viewAll")} →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+              {featuredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       {textilesStory?.body && (
         <StorySection story={textilesStory} imageRight />
       )}

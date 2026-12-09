@@ -13,7 +13,9 @@
     "heroSubtitle": "",
     "shopNow": "Przejdź do sklepu",
     "categoriesTitle": "Kategorie",
-    "connectedNote": "Połączono z bazą danych WAYRA"
+    "connectedNote": "Połączono z bazą danych WAYRA",
+    "collectionTitle": "Z naszej kolekcji",
+    "viewAll": "Zobacz wszystko"
   },
   "shop": {
     "title": "Sklep",

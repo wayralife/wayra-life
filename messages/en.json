@@ -13,7 +13,9 @@
     "heroSubtitle": "",
     "shopNow": "Shop now",
     "categoriesTitle": "Shop by category",
-    "connectedNote": "Connected to the WAYRA database"
+    "connectedNote": "Connected to the WAYRA database",
+    "collectionTitle": "From our collection",
+    "viewAll": "See all"
   },
   "shop": {
     "title": "Shop",
