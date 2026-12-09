@@ -98,12 +98,14 @@ export default async function HomePage({
           />
           <div className="absolute inset-0 bg-black/45" />
           <div className="relative z-10 mx-auto max-w-2xl px-4">
-            <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            <h1 className="whitespace-pre-line text-4xl font-semibold tracking-tight text-white sm:text-5xl">
               {heroTitle}
             </h1>
-            <p className="mt-4 whitespace-pre-line text-white/90">
-              {heroSubtitle}
-            </p>
+            {heroSubtitle && (
+              <p className="mt-4 whitespace-pre-line text-white/90">
+                {heroSubtitle}
+              </p>
+            )}
             {isExternalCta ? (
               <a href={ctaUrl} className={ctaClassName}>
                 {ctaLabel}
@@ -118,12 +120,14 @@ export default async function HomePage({
       ) : (
         <div className="mx-auto max-w-6xl px-4 pt-16">
           <section className="mx-auto max-w-2xl text-center">
-            <h1 className="text-4xl font-semibold tracking-tight">
+            <h1 className="whitespace-pre-line text-4xl font-semibold tracking-tight">
               {heroTitle}
             </h1>
-            <p className="mt-4 whitespace-pre-line text-black/70">
-              {heroSubtitle}
-            </p>
+            {heroSubtitle && (
+              <p className="mt-4 whitespace-pre-line text-black/70">
+                {heroSubtitle}
+              </p>
+            )}
             {isExternalCta ? (
               <a href={ctaUrl} className={ctaClassName}>
                 {ctaLabel}
