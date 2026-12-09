@@ -44,6 +44,9 @@ export default async function HomePage({
 
   const heroTitle = hero?.heroTitle || t("heroTitle");
   const heroSubtitle = hero?.heroSubtitle || t("heroSubtitle");
+  // First line of the title = big brand name; the rest = one-line tagline.
+  const [titleMain, ...taglineLines] = heroTitle.split(/\r?\n/).map((line) => line.trim());
+  const titleTagline = taglineLines.join(" ").trim();
   const ctaLabel = hero?.ctaLabel || t("shopNow");
   const ctaUrl = hero?.ctaUrl || "/shop";
   const isExternalCta = ctaUrl.startsWith("http");
@@ -97,9 +100,14 @@ export default async function HomePage({
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-black/45" />
-          <div className="relative z-10 mx-auto max-w-2xl px-4">
-            <h1 className="whitespace-pre-line text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-              {heroTitle}
+          <div className="relative z-10 mx-auto max-w-4xl px-4">
+            <h1 className="font-semibold tracking-tight text-white">
+              <span className="block text-4xl sm:text-6xl">{titleMain}</span>
+              {titleTagline && (
+                <span className="mt-3 block text-xl font-medium sm:whitespace-nowrap sm:text-3xl">
+                  {titleTagline}
+                </span>
+              )}
             </h1>
             {heroSubtitle && (
               <p className="mt-4 whitespace-pre-line text-white/90">
@@ -119,9 +127,14 @@ export default async function HomePage({
         </section>
       ) : (
         <div className="mx-auto max-w-6xl px-4 pt-16">
-          <section className="mx-auto max-w-2xl text-center">
-            <h1 className="whitespace-pre-line text-4xl font-semibold tracking-tight">
-              {heroTitle}
+          <section className="mx-auto max-w-4xl text-center">
+            <h1 className="font-semibold tracking-tight">
+              <span className="block text-4xl sm:text-6xl">{titleMain}</span>
+              {titleTagline && (
+                <span className="mt-3 block text-xl font-medium sm:whitespace-nowrap sm:text-3xl">
+                  {titleTagline}
+                </span>
+              )}
             </h1>
             {heroSubtitle && (
               <p className="mt-4 whitespace-pre-line text-black/70">
