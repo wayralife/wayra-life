@@ -6,11 +6,11 @@ import { updateOrderStatus } from "@/app/[locale]/admin/orders/actions";
 
 const STATUS_OPTIONS = [
   { value: "pending", label: "Pending" },
-  { value: "processing", label: "Processing" },
-  { value: "shipped", label: "Shipped (emails customer, no tracking)" },
+  { value: "processing", label: "Processing (to ship)" },
+  { value: "shipped", label: "Shipped" },
   { value: "delivered", label: "Delivered" },
   { value: "cancelled", label: "Cancelled" },
-  { value: "refunded", label: "Refunded (emails customer)" },
+  { value: "refunded", label: "Refunded" },
 ];
 
 export default function OrderStatusForm({
@@ -33,7 +33,7 @@ export default function OrderStatusForm({
       !confirm(
         status === "refunded"
           ? "Set this order to Refunded and email the customer a refund confirmation?"
-          : "Set this order to Shipped and email the customer a shipping notification?"
+          : "Set this order to Shipped and email the customer a shipping notification? (Tip: use the Shipping panel above to add a tracking number.)"
       )
     ) {
       return;
