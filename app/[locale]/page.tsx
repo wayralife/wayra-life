@@ -103,7 +103,7 @@ export default async function HomePage({
   const allProducts = await getShopProducts(locale);
   // Homepage shows 2 textiles + 2 clay pieces (first by sort order).
   const featuredProducts = [
-    ...allProducts.filter((p) => p.categorySlug === "textileria").slice(0, 2),
+    ...allProducts.filter((p) => p.categorySlug === "textile").slice(0, 2),
     ...allProducts.filter((p) => p.categorySlug === "clay-pottery").slice(0, 2),
   ];
   const [hero, story, textilesStory, mapucheStory] = await Promise.all([
