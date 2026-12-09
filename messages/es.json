@@ -9,8 +9,8 @@
     "cart": "Carrito"
   },
   "home": {
-    "heroTitle": "WAYRA — Tradiciones ceremoniales de la Amazonía",
-    "heroSubtitle": "Rapé, hapé, kuripe, tepi, hierbas y artesanía ceremonial, entregados con respeto por su origen.",
+    "heroTitle": "WAYRA — Hecho a mano en Chile",
+    "heroSubtitle": "Cerámica de greda de Pomaire y mantas, ponchos y bolsos de lana de alpaca — hechos por artesanos chilenos, llevados al Reino Unido.",
     "shopNow": "Ir a la tienda",
     "categoriesTitle": "Comprar por categoría",
     "connectedNote": "Conectado a la base de datos de WAYRA"
@@ -117,41 +117,53 @@
     "title": "Política de envío",
     "intro": "Actualmente solo enviamos dentro del Reino Unido. El envío internacional está previsto para el futuro — si quieres pedir desde fuera del Reino Unido, escríbenos e intentaremos ayudarte.",
     "processingHeading": "Tiempo de procesamiento",
-    "processingBody": "Los pedidos se procesan y envían en 1–3 días hábiles.",
+    "processingBody": "Los pedidos se empaquetan a mano con cuidado y se envían en 1–3 días hábiles.",
     "deliveryHeading": "Entrega en el Reino Unido",
-    "deliveryBody": "Una vez enviado, el pedido llega por Royal Mail Tracked, normalmente en 1–3 días hábiles.",
+    "deliveryBody": "Cada paquete se envía con seguimiento (normalmente Royal Mail Tracked) y suele llegar en 1–3 días hábiles. La cerámica se embala con protección adicional.",
     "costHeading": "Coste de envío",
-    "costBody": "El coste de envío se calcula al finalizar la compra, según tu pedido."
+    "costBody": "El coste de envío se muestra al finalizar la compra, antes de pagar. Los pedidos más grandes pueden tener envío gratuito."
   },
   "refundPolicy": {
     "title": "Devoluciones y reembolsos",
     "intro": "Según la normativa británica de contratos de consumo (Consumer Contracts Regulations), tienes derecho a cancelar tu pedido en un plazo de 14 días desde su recepción, sin necesidad de justificarlo.",
     "unopenedHeading": "Artículos sin abrir",
-    "unopenedBody": "Los artículos sin abrir y sin usar (como kuripe, tepi y piezas artesanales) se pueden devolver en un plazo de 14 días desde la entrega para un reembolso completo. Los gastos de devolución corren a cargo del cliente, salvo que el artículo esté defectuoso o se haya enviado por error.",
-    "hygieneHeading": "Rapé, hapé y sananga",
-    "hygieneBody": "Por motivos de higiene, el rapé, hapé y sananga no se pueden devolver una vez abiertos, siguiendo la práctica habitual para este tipo de producto. Si tu pedido llega dañado o defectuoso, contáctanos y lo resolveremos.",
+    "unopenedBody": "Los artículos sin usar y en su estado original se pueden devolver en un plazo de 14 días desde la entrega para un reembolso completo. Los gastos de devolución corren a cargo del cliente, salvo que el artículo esté defectuoso o se haya enviado por error. Por favor, embala bien la cerámica para el viaje de vuelta.",
+    "hygieneHeading": "Piezas artesanales y roturas",
+    "hygieneBody": "Cada pieza está hecha a mano, por lo que pequeñas diferencias de forma, color y textura forman parte de su carácter y no son defectos. Si algo llega roto o dañado, contáctanos lo antes posible, idealmente con una foto del artículo y del embalaje — lo reemplazaremos o te devolveremos el dinero.",
     "refundHeading": "Plazo de reembolso",
     "refundBody": "Una vez recibamos el artículo devuelto, procuramos procesar el reembolso en un plazo de 14 días.",
     "contactNote": "¿Preguntas sobre un pedido concreto? Escríbenos a info@wayra.life y te ayudaremos."
   },
   "legalDisclaimer": {
     "title": "Aviso legal",
-    "body1": "WAYRA.life ofrece preparaciones vegetales tradicionales para uso ceremonial y cultural, obtenidas con respeto por su origen indígena.",
-    "body2": "Nuestros productos, incluidos el rapé y el hapé, no han sido evaluados por la MHRA, la FDA ni ninguna otra autoridad médica, y no están destinados a diagnosticar, tratar, curar ni prevenir ninguna enfermedad.",
-    "body3": "Los productos de rapé y hapé contienen tabaco (Nicotiana rustica) y se venden únicamente a mayores de 18 años. Si estás embarazada, en periodo de lactancia o tienes alguna condición médica, consulta a un profesional de la salud antes de usarlos.",
-    "body4": "Al comprar en WAYRA.life, confirmas que tienes al menos 18 años y que usas estos productos bajo tu propia responsabilidad."
+    "body1": "WAYRA.life vende cerámica de greda de Pomaire hecha a mano y textiles de lana de alpaca, elaborados por artesanos independientes en Chile.",
+    "body2": "Como cada artículo se hace a mano con materiales naturales, el tamaño, la forma, el color y el acabado pueden variar ligeramente respecto a las fotos. Estas variaciones forman parte de cada pieza y no se consideran defectos.",
+    "body3": "En la página de cada producto indicamos para qué está pensada la pieza (por ejemplo, cocinar, servir o decorar) y cómo cuidarla. Sigue estas indicaciones: usar una pieza para algo distinto o exponer la greda a cambios bruscos de temperatura puede dañarla.",
+    "body4": "Si tienes alguna pregunta sobre un producto antes de comprarlo, escríbenos a info@wayra.life y te ayudaremos encantados."
   },
   "faq": {
     "title": "Preguntas frecuentes",
     "q1": "¿Enviáis fuera del Reino Unido?",
     "a1": "Todavía no — actualmente solo enviamos dentro del Reino Unido. El envío internacional está previsto para el futuro.",
     "q2": "¿Cuánto tarda la entrega?",
-    "a2": "Los pedidos se procesan en 1–3 días hábiles y normalmente llegan en 1–3 días hábiles tras el envío por Royal Mail Tracked.",
-    "q3": "¿Qué es el rapé / hapé?",
-    "a3": "El rapé (también llamado hapé) es un polvo amazónico tradicional hecho de tabaco y ceniza de plantas medicinales, usado ceremonialmente por comunidades indígenas. Se aplica con un kuripe (autoaplicación) o un tepi (aplicado por otra persona).",
+    "a2": "Los pedidos se empaquetan y envían en 1–3 días hábiles y suelen llegar en 1–3 días hábiles después del envío, con seguimiento.",
+    "q3": "¿Qué es la cerámica de Pomaire?",
+    "a3": "Pomaire es un pequeño pueblo cerca de Santiago de Chile, famoso por su cerámica de greda, que las familias del lugar elaboran a mano desde hace generaciones. En la página de cada producto indicamos para qué sirve (cocinar, servir o decorar) y cómo cuidarla.",
     "q4": "¿Puedo devolver un producto?",
-    "a4": "Los artículos sin abrir se pueden devolver en 14 días. Por motivos de higiene, el rapé, hapé y sananga abiertos no se pueden devolver. Más detalles en nuestra página de Devoluciones y reembolsos.",
+    "a4": "Sí — los artículos sin usar se pueden devolver en 14 días desde la entrega. Si algo llega roto, contáctanos y lo reemplazaremos o te devolveremos el dinero. Más detalles en nuestra página de Devoluciones y reembolsos.",
     "q5": "¿Cómo os contacto?",
     "a5": "Escríbenos a info@wayra.life o usa el formulario de contacto en nuestra página de Ayuda."
+  },
+  "meta": {
+    "siteTitle": "WAYRA.life — Cerámica de Pomaire y textiles de alpaca hechos a mano en Chile",
+    "siteDescription": "Cerámica de greda de Pomaire y mantas, ponchos y bolsos de lana de alpaca, hechos a mano por artesanos chilenos. Envío con seguimiento en el Reino Unido.",
+    "shopTitle": "Tienda — Cerámica de Pomaire y textiles de alpaca",
+    "shopDescription": "Ollas y vajilla de greda de Pomaire hechas a mano y mantas, ponchos y bolsos de lana de alpaca de Chile. Envío a todo el Reino Unido.",
+    "ourStoryDescription": "Cómo nació WAYRA en Londres y por qué trabajamos directamente con artesanos y pequeños talleres familiares de Chile.",
+    "faqDescription": "Respuestas sobre envíos, devoluciones, cerámica de Pomaire y textiles de alpaca en WAYRA.life.",
+    "supportDescription": "¿Preguntas sobre un pedido o un producto? Escribe a WAYRA.life — respondemos por correo.",
+    "shippingDescription": "Plazos de entrega, seguimiento y costes de envío de los pedidos de WAYRA.life en el Reino Unido.",
+    "refundDescription": "Cómo devolver un artículo o informar de una rotura — 14 días para devolver artículos sin usar.",
+    "legalDescription": "Información importante sobre nuestros productos hechos a mano, sus variaciones naturales y su cuidado."
   }
 }

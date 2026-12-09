@@ -16,6 +16,13 @@ export interface ShopProduct {
   imageAlt: string | null;
 }
 
+export interface ShopProductDetail extends ShopProduct {
+  seoTitle: string | null;
+  seoDescription: string | null;
+  images: string[];
+  categoryName: string | null;
+}
+
 /**
  * Loads active products (optionally filtered by category slug), joined with
  * their translation for the current locale (falling back to English) and
@@ -102,13 +109,13 @@ export async function getShopProducts(
 export async function getShopProductBySlug(
   locale: string,
   slug: string
-): Promise<ShopProduct | null> {
+): Promise<ShopProductDetail | null> {
   const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id, slug, sku, price, sale_price, on_sale, stock_qty, category_id, categories(slug), product_translations(locale, name, description), product_images(url, alt_text, sort_order)"
+      "id, slug, sku, price, sale_price, on_sale, stock_qty, category_id, categories(slug, category_translations(locale, name)), product_translations(locale, name, description, seo_title, seo_description), product_images(url, alt_text, sort_order)"
     )
     .eq("slug", slug)
     .eq("status", "active")
@@ -141,6 +148,19 @@ export async function getShopProductBySlug(
     description: translation?.description ?? null,
     imageUrl: images[0]?.url ?? null,
     imageAlt: images[0]?.alt_text ?? null,
+    // SEO text only from the visitor's own language — never fall back to
+    // another language's SEO copy (name/description fallback is enough).
+    seoTitle:
+      translations.find((t) => t.locale === locale)?.seo_title || null,
+    seoDescription:
+      translations.find((t) => t.locale === locale)?.seo_description || null,
+    images: images.map((image) => image.url),
+    categoryName:
+      (row.categories?.category_translations ?? []).find(
+        (t: any) => t.locale === locale
+      )?.name ??
+      (row.categories?.category_translations ?? [])[0]?.name ??
+      null,
   };
 }
 

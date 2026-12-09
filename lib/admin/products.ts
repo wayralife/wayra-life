@@ -120,7 +120,7 @@ export interface AdminProductDetail {
   featured: boolean;
   category_id: string | null;
   sort_order: number;
-  translations: Record<string, { name: string; description: string }>;
+  translations: Record<string, { name: string; description: string; seoTitle: string; seoDescription: string }>;
   images: { id: string; url: string; alt_text: string; sort_order: number }[];
 }
 
@@ -131,7 +131,7 @@ export async function getAdminProduct(
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id, sku, slug, price, sale_price, on_sale, stock_qty, status, featured, category_id, sort_order, product_translations(locale, name, description), product_images(id, url, alt_text, sort_order)"
+      "id, sku, slug, price, sale_price, on_sale, stock_qty, status, featured, category_id, sort_order, product_translations(locale, name, description, seo_title, seo_description), product_images(id, url, alt_text, sort_order)"
     )
     .eq("id", id)
     .maybeSingle();
@@ -139,7 +139,7 @@ export async function getAdminProduct(
   if (error || !data) return null;
 
   const row: any = data;
-  const translations: Record<string, { name: string; description: string }> =
+  const translations: Record<string, { name: string; description: string; seoTitle: string; seoDescription: string }> =
     {};
   for (const locale of routing.locales) {
     const t = (row.product_translations ?? []).find(
@@ -148,6 +148,8 @@ export async function getAdminProduct(
     translations[locale] = {
       name: t?.name ?? "",
       description: t?.description ?? "",
+      seoTitle: t?.seo_title ?? "",
+      seoDescription: t?.seo_description ?? "",
     };
   }
 

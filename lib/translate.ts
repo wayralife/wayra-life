@@ -25,7 +25,7 @@ export async function translateFields(
 
   const model = process.env.TRANSLATE_MODEL || DEFAULT_MODEL;
 
-  const prompt = `Translate the following English e-commerce website text fields into Polish and Spanish. Keep the tone natural and appropriate for a shop selling South American ceremonial products (rapé, hapé, herbs, crafts). Preserve any HTML-free line breaks. Respond with ONLY a JSON object, no other text, in exactly this shape:
+  const prompt = `Translate the following English e-commerce website text fields into Polish and Spanish. Keep the tone natural and appropriate for a shop selling handmade products from Chile (Pomaire clay pottery, alpaca wool blankets, ponchos and bags). Preserve any HTML-free line breaks. Respond with ONLY a JSON object, no other text, in exactly this shape:
 {"pl": {"<field>": "<polish text>", ...}, "es": {"<field>": "<spanish text>", ...}}
 
 Fields to translate:

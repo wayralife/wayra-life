@@ -1,6 +1,9 @@
+import { NO_INDEX } from "@/lib/site";
 import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import SignOutButton from "@/components/SignOutButton";
+
+export const metadata = NO_INDEX;
 
 export default async function AdminLayout({
   children,

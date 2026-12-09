@@ -44,6 +44,17 @@ function readCoreFields(formData: FormData) {
   };
 }
 
+function readSeoFields(formData: FormData, locale: string) {
+  const title = String(formData.get(`seo_title_${locale}`) ?? "").trim();
+  const description = String(
+    formData.get(`seo_description_${locale}`) ?? ""
+  ).trim();
+  return {
+    seo_title: title.slice(0, 120) || null,
+    seo_description: description.slice(0, 320) || null,
+  };
+}
+
 export async function createProduct(
   _prevState: ProductFormState,
   formData: FormData
@@ -76,6 +87,7 @@ export async function createProduct(
       locale,
       name: String(formData.get(`name_${locale}`) ?? "").trim(),
       description: String(formData.get(`description_${locale}`) ?? "").trim(),
+      ...readSeoFields(formData, locale),
     }))
     .filter((row) => row.name);
 
@@ -125,7 +137,13 @@ export async function updateProduct(
     await supabase
       .from("product_translations")
       .upsert(
-        { product_id: productId, locale, name, description },
+        {
+          product_id: productId,
+          locale,
+          name,
+          description,
+          ...readSeoFields(formData, locale),
+        },
         { onConflict: "product_id,locale" }
       );
   }

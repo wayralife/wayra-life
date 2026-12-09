@@ -1,4 +1,23 @@
+import type { Metadata } from "next";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/site";
 import { getTranslations } from "next-intl/server";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const tMeta = await getMetaTranslations({ locale, namespace: "meta" });
+  const tPage = await getMetaTranslations({ locale, namespace: "faq" });
+  return pageMetadata({
+    locale,
+    path: "/faq",
+    title: tPage("title"),
+    description: tMeta("faqDescription"),
+  });
+}
 
 export default async function FaqPage() {
   const t = await getTranslations("faq");

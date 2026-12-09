@@ -1,9 +1,12 @@
+import { NO_INDEX } from "@/lib/site";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getCustomerOrders } from "@/lib/account";
 import { formatMoney } from "@/lib/format";
 import SignOutButton from "@/components/SignOutButton";
+
+export const metadata = NO_INDEX;
 
 export default async function AccountPage() {
   const t = await getTranslations("account");

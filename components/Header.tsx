@@ -17,7 +17,7 @@ export default function Header() {
 
   return (
     <header className="border-b border-black/10">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-4">
+      <div className="flex w-full flex-wrap items-center gap-4 px-4 py-4 sm:px-6 lg:px-10">
         <Link
           href="/"
           className="flex shrink-0 items-center"

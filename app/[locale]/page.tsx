@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata, localizedUrl, SITE_NAME, SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getShopCategories } from "@/lib/products";
@@ -9,6 +13,23 @@ interface HomeHero {
   heroImageUrl?: string;
   ctaLabel?: string;
   ctaUrl?: string;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const tMeta = await getMetaTranslations({ locale, namespace: "meta" });
+  const base = pageMetadata({
+    locale,
+    path: "",
+    title: tMeta("siteTitle"),
+    description: tMeta("siteDescription"),
+  });
+  // Home page uses the full title, without the "| WAYRA.life" suffix.
+  return { ...base, title: { absolute: tMeta("siteTitle") } };
 }
 
 export default async function HomePage({
@@ -33,8 +54,36 @@ export default async function HomePage({
     ? "mt-8 inline-block rounded-md bg-white px-8 py-3 text-black transition hover:bg-white/90"
     : "mt-8 inline-block rounded-md bg-black px-8 py-3 text-white transition hover:bg-black/80";
 
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}/images/wayra-logo.jpg`,
+        email: "info@wayra.life",
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: localizedUrl(locale),
+        inLanguage: locale,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${localizedUrl(locale, "/shop")}?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
+    ],
+  };
+
   return (
     <div>
+      <JsonLd data={organizationJsonLd} />
       {hasBackground ? (
         // Full-bleed hero: breaks out of any parent max-width so the image
         // spans edge-to-edge, with the text centered on top of it.

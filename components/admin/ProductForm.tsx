@@ -53,7 +53,7 @@ export default function ProductForm({
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium">
-            Slug (adres URL, np. rape-tsunu)
+            Slug (adres URL, np. olla-de-greda-pomaire)
           </label>
           <input
             name="slug"
@@ -197,6 +197,48 @@ export default function ProductForm({
                   className="w-full rounded-md border border-black/20 px-3 py-2"
                 />
               </div>
+              <details
+                className="rounded-md bg-black/[0.02] p-3"
+                open={Boolean(
+                  product?.translations[locale.code]?.seoTitle ||
+                    product?.translations[locale.code]?.seoDescription
+                )}
+              >
+                <summary className="cursor-pointer text-sm font-medium">
+                  SEO — jak produkt wygląda w Google (opcjonalnie)
+                </summary>
+                <p className="mt-2 text-xs text-black/50">
+                  Puste pola = automatycznie użyjemy nazwy i początku opisu.
+                </p>
+                <div className="mt-3 flex flex-col gap-3">
+                  <div>
+                    <label className="mb-1 block text-sm">
+                      Tytuł w Google (do ~60 znaków)
+                    </label>
+                    <input
+                      name={`seo_title_${locale.code}`}
+                      defaultValue={product?.translations[locale.code]?.seoTitle}
+                      maxLength={120}
+                      placeholder="np. Olla de greda z Pomaire – ręcznie robiona"
+                      className="w-full rounded-md border border-black/20 px-3 py-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-sm">
+                      Opis w Google (do ~155 znaków)
+                    </label>
+                    <textarea
+                      name={`seo_description_${locale.code}`}
+                      defaultValue={
+                        product?.translations[locale.code]?.seoDescription
+                      }
+                      maxLength={320}
+                      rows={2}
+                      className="w-full rounded-md border border-black/20 px-3 py-2"
+                    />
+                  </div>
+                </div>
+              </details>
             </div>
           </div>
         ))}

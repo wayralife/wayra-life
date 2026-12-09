@@ -1,9 +1,36 @@
+import type { Metadata } from "next";
+import { localizedUrl, pageMetadata, SITE_NAME, toDescription } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getShopProductBySlug } from "@/lib/products";
 import AddToCartButton from "@/components/AddToCartButton";
 import { formatGBP } from "@/lib/format";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const product = await getShopProductBySlug(locale, slug);
+  if (!product) return { robots: { index: false } };
+
+  return pageMetadata({
+    locale,
+    path: `/shop/${encodeURIComponent(product.slug)}`,
+    title: product.seoTitle || product.name,
+    description:
+      product.seoDescription ||
+      toDescription(product.description) ||
+      product.name,
+    images: product.images.slice(0, 4).map((url) => ({
+      url,
+      alt: product.imageAlt ?? product.name,
+    })),
+  });
+}
 
 export default async function ProductPage({
   params,
@@ -25,8 +52,31 @@ export default async function ProductPage({
       : product.price;
   const inStock = product.stockQty > 0;
 
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    sku: product.sku,
+    description: toDescription(product.description, 5000) || undefined,
+    image: product.images.length > 0 ? product.images : undefined,
+    category: product.categoryName ?? undefined,
+    brand: { "@type": "Brand", name: SITE_NAME },
+    offers: {
+      "@type": "Offer",
+      url: localizedUrl(locale, `/shop/${encodeURIComponent(product.slug)}`),
+      priceCurrency: "GBP",
+      price: displayPrice.toFixed(2),
+      availability: inStock
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: SITE_NAME },
+    },
+  };
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
+      <JsonLd data={productJsonLd} />
       <Link href="/shop" className="text-sm text-black/60 hover:underline">
         ← {t("backToShop")}
       </Link>

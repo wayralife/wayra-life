@@ -40,7 +40,7 @@ export default function CategoryForm({
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className="mb-1 block text-sm font-medium">
-            Slug (adres URL, np. rape-hape)
+            Slug (adres URL, np. clay-pottery)
           </label>
           <input
             name="slug"

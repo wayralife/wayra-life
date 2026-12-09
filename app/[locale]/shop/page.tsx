@@ -1,8 +1,37 @@
+import type { Metadata } from "next";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/site";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { getShopCategories, getShopProducts } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 import CategoryFilter from "@/components/CategoryFilter";
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ category?: string; q?: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const { category, q } = await searchParams;
+  const tMeta = await getMetaTranslations({ locale, namespace: "meta" });
+
+  const categories = category ? await getShopCategories(locale) : [];
+  const current = categories.find((c) => c.slug === category);
+
+  const meta = pageMetadata({
+    locale,
+    path: current ? `/shop?category=${encodeURIComponent(current.slug)}` : "/shop",
+    title: current ? current.name : tMeta("shopTitle"),
+    description: tMeta("shopDescription"),
+  });
+
+  // Search result pages shouldn't be indexed (endless near-duplicates).
+  if (q) return { ...meta, robots: { index: false, follow: true } };
+  return meta;
+}
 
 export default async function ShopPage({
   params,

@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/site";
+import { toDescription } from "@/lib/site";
 import { getContentBlock } from "@/lib/content";
 
 interface OurStoryContent {
@@ -31,6 +35,24 @@ function renderBody(body: string) {
         {block}
       </p>
     );
+  });
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const tMeta = await getMetaTranslations({ locale, namespace: "meta" });
+  const content = await getContentBlock<OurStoryContent>("our_story", locale);
+  return pageMetadata({
+    locale,
+    path: "/our-story",
+    title: content?.title || "Our Story",
+    description: tMeta("ourStoryDescription") || toDescription(content?.body),
+    images: content?.imageUrl ? [{ url: content.imageUrl }] : undefined,
+    type: "article",
   });
 }
 
