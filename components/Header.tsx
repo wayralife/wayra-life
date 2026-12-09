@@ -70,21 +70,29 @@ export default function Header() {
               </span>
             </Link>
 
-            <div className="flex items-center gap-2">
-              {routing.locales.map((loc) => (
-                <Link
-                  key={loc}
-                  href={pathname}
-                  locale={loc}
-                  className={
-                    loc === locale
-                      ? "font-semibold underline"
-                      : "text-black/60"
-                  }
-                >
-                  {loc.toUpperCase()}
-                </Link>
-              ))}
+            <div className="group relative">
+              <span className="cursor-default select-none font-semibold">
+                {locale.toUpperCase()}
+              </span>
+
+              <div
+                className="invisible absolute right-0 top-full z-20 flex flex-col items-end gap-1 pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100"
+              >
+                <div className="flex flex-col items-end gap-1 rounded-md border border-black/10 bg-white px-3 py-2 shadow-md dark:bg-black">
+                  {routing.locales
+                    .filter((loc) => loc !== locale)
+                    .map((loc) => (
+                      <Link
+                        key={loc}
+                        href={pathname}
+                        locale={loc}
+                        className="text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white"
+                      >
+                        {loc.toUpperCase()}
+                      </Link>
+                    ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
