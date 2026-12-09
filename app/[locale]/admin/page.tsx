@@ -9,6 +9,7 @@ const MANAGEMENT_LINKS = [
   { href: "/admin/orders", label: "Orders" },
   { href: "/admin/customers", label: "Customers" },
   { href: "/admin/content/home", label: "Home page content" },
+  { href: "/admin/content/home-story", label: "Home page story (pottery & textiles)" },
   { href: "/admin/content/our-story", label: "Our Story content" },
   { href: "/admin/stats", label: "Statistics" },
   { href: "/admin/settings", label: "Settings" },

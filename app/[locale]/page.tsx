@@ -7,6 +7,30 @@ import { Link } from "@/i18n/navigation";
 import { getShopCategories } from "@/lib/products";
 import { getContentBlock } from "@/lib/content";
 
+interface HomeStory {
+  imageUrl?: string;
+  title?: string;
+  body?: string;
+}
+
+/** "## Heading" lines become sub-headings; every other line a paragraph. */
+function renderStoryBody(body: string) {
+  return body
+    .split(/\r?\n+/)
+    .filter((line) => line.trim() !== "")
+    .map((line, i) =>
+      line.startsWith("## ") ? (
+        <h3 key={i} className="mt-8 text-lg font-semibold first:mt-0">
+          {line.slice(3).trim()}
+        </h3>
+      ) : (
+        <p key={i} className="mt-3 leading-relaxed text-black/70">
+          {line.trim()}
+        </p>
+      )
+    );
+}
+
 interface HomeHero {
   heroTitle?: string;
   heroSubtitle?: string;
@@ -40,7 +64,10 @@ export default async function HomePage({
   const { locale } = await params;
   const t = await getTranslations("home");
   const categories = await getShopCategories(locale);
-  const hero = await getContentBlock<HomeHero>("home_hero", locale);
+  const [hero, story] = await Promise.all([
+    getContentBlock<HomeHero>("home_hero", locale),
+    getContentBlock<HomeStory>("home_story", locale),
+  ]);
 
   const heroTitle = hero?.heroTitle || t("heroTitle");
   const heroSubtitle = hero?.heroSubtitle || t("heroSubtitle");
@@ -178,6 +205,30 @@ export default async function HomePage({
           ) : null}
         </section>
       </div>
+
+      {story?.body && (
+        <section className="border-t border-black/10 bg-[#F6F1E7]">
+          <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-16 md:grid-cols-2 md:gap-14">
+            {story.imageUrl && (
+              // Plain img, not next/image: set by the admin, any host.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={story.imageUrl}
+                alt=""
+                className="w-full rounded-lg object-cover md:sticky md:top-8"
+              />
+            )}
+            <div className={story.imageUrl ? undefined : "md:col-span-2"}>
+              {story.title && (
+                <h2 className="mb-6 text-3xl font-semibold tracking-tight">
+                  {story.title}
+                </h2>
+              )}
+              {renderStoryBody(story.body)}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
