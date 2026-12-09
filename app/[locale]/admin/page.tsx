@@ -11,6 +11,7 @@ const MANAGEMENT_LINKS = [
   { href: "/admin/content/home", label: "Home page content" },
   { href: "/admin/content/home-story", label: "Home page — Pomaire pottery story" },
   { href: "/admin/content/home-story-textiles", label: "Home page — textiles story" },
+  { href: "/admin/content/home-story-mapuche", label: "Home page — Mapuche story" },
   { href: "/admin/content/our-story", label: "Our Story content" },
   { href: "/admin/stats", label: "Statistics" },
   { href: "/admin/settings", label: "Settings" },

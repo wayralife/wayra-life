@@ -106,10 +106,11 @@ export default async function HomePage({
     ...allProducts.filter((p) => p.categorySlug === "textileria").slice(0, 2),
     ...allProducts.filter((p) => p.categorySlug === "clay-pottery").slice(0, 2),
   ];
-  const [hero, story, textilesStory] = await Promise.all([
+  const [hero, story, textilesStory, mapucheStory] = await Promise.all([
     getContentBlock<HomeHero>("home_hero", locale),
     getContentBlock<HomeStory>("home_story", locale),
     getContentBlock<HomeStory>("home_story_textiles", locale),
+    getContentBlock<HomeStory>("home_story_mapuche", locale),
   ]);
 
   const heroTitle = hero?.heroTitle || t("heroTitle");
@@ -259,6 +260,7 @@ export default async function HomePage({
       {textilesStory?.body && (
         <StorySection story={textilesStory} imageRight />
       )}
+      {mapucheStory?.body && <StorySection story={mapucheStory} />}
     </div>
   );
 }
