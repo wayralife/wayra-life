@@ -7,7 +7,7 @@ import { updateOrderStatus } from "@/app/[locale]/admin/orders/actions";
 const STATUS_OPTIONS = [
   { value: "pending", label: "Pending" },
   { value: "processing", label: "Processing" },
-  { value: "shipped", label: "Shipped (emails customer)" },
+  { value: "shipped", label: "Shipped (emails customer, no tracking)" },
   { value: "delivered", label: "Delivered" },
   { value: "cancelled", label: "Cancelled" },
   { value: "refunded", label: "Refunded (emails customer)" },

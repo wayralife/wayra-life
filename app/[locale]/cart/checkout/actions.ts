@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { stripe } from "@/lib/stripe";
 import { createClient } from "@/lib/supabase/server";
+import { getStoreSettings, shippingCostFor } from "@/lib/settings";
 
 export interface CheckoutCartItem {
   productId: string;
@@ -60,6 +61,7 @@ export async function createCheckoutSession(
   }> = [];
 
   const cartSummary: Record<string, number> = {};
+  let subtotal = 0;
 
   for (const item of items) {
     const product = products.find((p) => p.id === item.productId);
@@ -92,15 +94,45 @@ export async function createCheckoutSession(
     });
 
     cartSummary[product.id] = quantity;
+    subtotal += unitPrice * quantity;
   }
 
   if (line_items.length === 0) {
     return { error: "empty_cart" };
   }
 
+  // Shipping price comes from the admin Settings page (store_settings),
+  // never from the client. Free above the threshold, if one is set.
+  const settings = await getStoreSettings();
+  const shippingCost = shippingCostFor(settings, subtotal);
+  const deliveryEstimate =
+    settings.deliveryDaysMax > 0
+      ? {
+          minimum: {
+            unit: "business_day" as const,
+            value: Math.max(1, Math.min(settings.deliveryDaysMin, settings.deliveryDaysMax)),
+          },
+          maximum: {
+            unit: "business_day" as const,
+            value: Math.max(settings.deliveryDaysMin, settings.deliveryDaysMax),
+          },
+        }
+      : undefined;
+
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     line_items,
+    shipping_options: [
+      {
+        shipping_rate_data: {
+          type: "fixed_amount",
+          display_name: settings.shippingLabel || "UK Delivery",
+          fixed_amount: { amount: Math.round(shippingCost * 100), currency: "gbp" },
+          ...(deliveryEstimate ? { delivery_estimate: deliveryEstimate } : {}),
+        },
+      },
+    ],
+    phone_number_collection: { enabled: settings.collectPhone },
     success_url: `${origin}/cart/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/cart`,
     shipping_address_collection: { allowed_countries: ["GB"] },

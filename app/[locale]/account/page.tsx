@@ -99,6 +99,25 @@ export default async function AccountPage() {
                   {formatMoney(order.total, order.currency)}
                 </span>
               </div>
+
+              {(order.trackingNumber || order.trackingUrl) && (
+                <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-black/60">
+                  {order.carrier && <span>{order.carrier}</span>}
+                  {order.trackingNumber && (
+                    <span className="font-mono">{order.trackingNumber}</span>
+                  )}
+                  {order.trackingUrl && (
+                    <a
+                      href={order.trackingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline"
+                    >
+                      {t("trackParcel")}
+                    </a>
+                  )}
+                </div>
+              )}
             </li>
           ))}
         </ul>

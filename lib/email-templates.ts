@@ -151,6 +151,9 @@ const SHIPPED_COPY = {
     heading: "Your order is on its way!",
     intro: "Good news — your order has been dispatched.",
     orderRef: "Order reference",
+    carrier: "Carrier",
+    trackingNumber: "Tracking number",
+    trackButton: "Track your parcel",
     footer:
       "Questions about delivery? Just reply to this email or contact us at info@wayra.life.",
   },
@@ -159,6 +162,9 @@ const SHIPPED_COPY = {
     heading: "Twoje zamówienie jest w drodze!",
     intro: "Dobra wiadomość — Twoje zamówienie zostało wysłane.",
     orderRef: "Numer zamówienia",
+    carrier: "Przewoźnik",
+    trackingNumber: "Numer przesyłki",
+    trackButton: "Śledź przesyłkę",
     footer:
       "Pytania dotyczące dostawy? Odpisz na tego maila albo napisz na info@wayra.life.",
   },
@@ -167,23 +173,46 @@ const SHIPPED_COPY = {
     heading: "¡Tu pedido está en camino!",
     intro: "Buenas noticias — tu pedido ha sido enviado.",
     orderRef: "Referencia del pedido",
+    carrier: "Transportista",
+    trackingNumber: "Número de seguimiento",
+    trackButton: "Seguir mi paquete",
     footer:
       "¿Preguntas sobre la entrega? Responde a este correo o escríbenos a info@wayra.life.",
   },
 } as const;
 
+export interface ShipmentEmailInfo {
+  carrier: string | null;
+  trackingNumber: string | null;
+  trackingUrl: string | null;
+}
+
 export function orderShippedEmail(
   locale: string,
-  orderId: string
+  orderId: string,
+  shipment?: ShipmentEmailInfo | null
 ): { subject: string; html: string } {
   const t = isSupportedEmailLocale(locale) ? SHIPPED_COPY[locale] : SHIPPED_COPY.en;
   const ref = orderId.slice(0, 8).toUpperCase();
+
+  const carrierLine = shipment?.carrier
+    ? `<p style="color:#555;margin:4px 0;">${t.carrier}: <strong>${escapeHtml(shipment.carrier)}</strong></p>`
+    : "";
+  const trackingLine = shipment?.trackingNumber
+    ? `<p style="color:#555;margin:4px 0;">${t.trackingNumber}: <strong>${escapeHtml(shipment.trackingNumber)}</strong></p>`
+    : "";
+  const trackButton = shipment?.trackingUrl
+    ? `<p style="margin-top:20px;"><a href="${escapeHtml(shipment.trackingUrl)}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:10px 20px;border-radius:6px;font-size:14px;">${t.trackButton}</a></p>`
+    : "";
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#111;">
     <h1 style="font-size:22px;margin-bottom:4px;">${t.heading}</h1>
     <p style="color:#555;">${t.intro}</p>
     <p style="color:#888;font-size:13px;">${t.orderRef}: <strong>${ref}</strong></p>
+    ${carrierLine}
+    ${trackingLine}
+    ${trackButton}
     <p style="margin-top:32px;color:#888;font-size:13px;">${t.footer}</p>
   </div>`;
 
@@ -305,4 +334,37 @@ export function supportTicketCustomerAck(locale: string): {
   </div>`;
 
   return { subject: t.subject, html };
+}
+export interface NewOrderAdminData {
+  orderId: string;
+  email: string;
+  customerName: string | null;
+  items: OrderEmailItem[];
+  total: number;
+  currency: string;
+  adminUrl: string;
+}
+
+/** Internal notification to the shop owner when a paid order comes in. */
+export function newOrderAdminNotification(data: NewOrderAdminData): {
+  subject: string;
+  html: string;
+} {
+  const ref = data.orderId.slice(0, 8).toUpperCase();
+  const rows = data.items
+    .map(
+      (item) =>
+        `<li>${escapeHtml(item.name)} × ${item.qty}</li>`
+    )
+    .join("");
+
+  const html = `
+  <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#111;">
+    <h1 style="font-size:20px;">New order #${ref} — ${formatMoney(data.total, data.currency)}</h1>
+    <p style="color:#555;">${escapeHtml(data.customerName ?? "")} &lt;${escapeHtml(data.email)}&gt;</p>
+    <ul style="color:#333;">${rows}</ul>
+    <p style="margin-top:20px;"><a href="${escapeHtml(data.adminUrl)}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:10px 20px;border-radius:6px;font-size:14px;">Open order in admin</a></p>
+  </div>`;
+
+  return { subject: `New WAYRA order #${ref} (${formatMoney(data.total, data.currency)})`, html };
 }

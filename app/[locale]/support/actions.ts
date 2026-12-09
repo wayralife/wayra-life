@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { sendEmail } from "@/lib/email";
+import { getStoreSettings } from "@/lib/settings";
 import {
   supportTicketAdminNotification,
   supportTicketCustomerAck,
@@ -44,7 +45,9 @@ export async function submitSupportTicket(
 
   // Best-effort notifications — never block the ticket from being saved
   // if either email fails to send (see lib/email.ts).
-  const adminEmail = process.env.ADMIN_EMAIL;
+  // Settings page address wins; ADMIN_EMAIL env var is the fallback.
+  const settings = await getStoreSettings();
+  const adminEmail = settings.notificationEmail || process.env.ADMIN_EMAIL;
   if (adminEmail) {
     const adminNotification = supportTicketAdminNotification({
       name,

@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { trackingUrlFor } from "@/lib/shipping";
 
 export interface CustomerOrderItem {
   id: string;
@@ -15,6 +16,9 @@ export interface CustomerOrder {
   currency: string;
   createdAt: string;
   items: CustomerOrderItem[];
+  carrier: string | null;
+  trackingNumber: string | null;
+  trackingUrl: string | null;
 }
 
 interface OrderItemRow {
@@ -32,6 +36,11 @@ interface OrderRow {
   currency: string;
   created_at: string;
   order_items: OrderItemRow[];
+  shipments: {
+    carrier: string | null;
+    tracking_number: string | null;
+    tracking_url: string | null;
+  }[];
 }
 
 /**
@@ -49,13 +58,15 @@ export async function getCustomerOrders(
   const { data: orders } = await supabase
     .from("orders")
     .select(
-      "id, status, payment_status, total, currency, created_at, order_items(id, name_snapshot, qty, unit_price)"
+      "id, status, payment_status, total, currency, created_at, order_items(id, name_snapshot, qty, unit_price), shipments(carrier, tracking_number, tracking_url)"
     )
     .eq("user_id", userId)
     .order("created_at", { ascending: false })
     .returns<OrderRow[]>();
 
-  return (orders ?? []).map((order) => ({
+  return (orders ?? []).map((order) => {
+    const shipment = order.shipments?.[0] ?? null;
+    return {
     id: order.id,
     status: order.status,
     paymentStatus: order.payment_status,
@@ -68,5 +79,15 @@ export async function getCustomerOrders(
       qty: item.qty,
       unitPrice: Number(item.unit_price),
     })),
-  }));
+    carrier: shipment?.carrier ?? null,
+    trackingNumber: shipment?.tracking_number ?? null,
+    trackingUrl: shipment
+      ? trackingUrlFor(
+          shipment.carrier,
+          shipment.tracking_number,
+          shipment.tracking_url
+        )
+      : null,
+    };
+  });
 }

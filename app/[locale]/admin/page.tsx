@@ -1,32 +1,47 @@
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getLowStockProducts } from "@/lib/admin/products";
+import { getOrderStatusCounts } from "@/lib/admin/orders";
 
 const MANAGEMENT_LINKS = [
   { href: "/admin/products", label: "Products" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/orders", label: "Orders" },
+  { href: "/admin/customers", label: "Customers" },
   { href: "/admin/content/home", label: "Home page content" },
   { href: "/admin/content/our-story", label: "Our Story content" },
   { href: "/admin/stats", label: "Statistics" },
+  { href: "/admin/settings", label: "Settings" },
 ];
-
-const COMING_LATER = ["Customers", "Settings"];
 
 export default async function AdminPage() {
   const supabase = await createClient();
-  const [{ data: tickets }, lowStockProducts] = await Promise.all([
+  const [{ data: tickets }, lowStockProducts, orderCounts] = await Promise.all([
     supabase
       .from("support_tickets")
       .select("id, name, email, subject, message, status, created_at")
       .order("created_at", { ascending: false })
       .limit(20),
     getLowStockProducts(),
+    getOrderStatusCounts(),
   ]);
+  const toShip = orderCounts.processing ?? 0;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16">
       <h1 className="text-3xl font-semibold">Admin</h1>
+
+      {toShip > 0 && (
+        <Link
+          href="/admin/orders?status=processing"
+          className="mt-8 flex items-center justify-between rounded-md border border-blue-300 bg-blue-50 p-4 text-sm text-blue-900 hover:border-blue-500"
+        >
+          <span className="font-semibold">
+            📦 {toShip} {toShip === 1 ? "order" : "orders"} waiting to be shipped
+          </span>
+          <span className="underline">View →</span>
+        </Link>
+      )}
 
       {lowStockProducts.length > 0 && (
         <section className="mt-8 rounded-md border border-amber-300 bg-amber-50 p-4">
@@ -68,14 +83,6 @@ export default async function AdminPage() {
             >
               {link.label}
             </Link>
-          ))}
-          {COMING_LATER.map((section) => (
-            <span
-              key={section}
-              className="rounded-md border border-black/10 p-4 text-black/40"
-            >
-              {section} (wkrótce)
-            </span>
           ))}
         </div>
       </section>

@@ -3,7 +3,10 @@ import Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/email";
-import { orderConfirmationEmail } from "@/lib/email-templates";
+import {
+  orderConfirmationEmail,
+  newOrderAdminNotification,
+} from "@/lib/email-templates";
 
 // The Stripe SDK (and signature verification against the raw body) needs
 // the Node.js runtime, not the Edge runtime.
@@ -90,10 +93,45 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
     .eq("email", email)
     .maybeSingle();
 
+  // Save the shipping address Stripe collected, so the admin panel can
+  // show where to send the parcel. Best-effort: an address problem must
+  // never stop the order itself from being recorded.
+  let shippingAddressId: string | null = null;
+  const shippingDetails = session.collected_information?.shipping_details;
+  if (shippingDetails?.address?.line1) {
+    const a = shippingDetails.address;
+    const { data: address, error: addressError } = await supabase
+      .from("addresses")
+      .insert({
+        user_id: matchingProfile?.id ?? null,
+        type: "shipping",
+        full_name: shippingDetails.name ?? session.customer_details?.name ?? null,
+        line1: a.line1,
+        line2: a.line2 ?? null,
+        city: a.city ?? "",
+        region: a.state || null,
+        postcode: a.postal_code ?? "",
+        country: a.country ?? "GB",
+        phone: session.customer_details?.phone ?? null,
+      })
+      .select("id")
+      .single();
+    if (addressError) {
+      console.error("Failed to save shipping address", addressError);
+    } else {
+      shippingAddressId = address.id;
+    }
+  }
+
+  const rawLocale = session.metadata?.locale ?? "en";
+  const orderLocale = ["en", "pl", "es"].includes(rawLocale) ? rawLocale : "en";
+
   const { data: order, error: orderError } = await supabase
     .from("orders")
     .insert({
       user_id: matchingProfile?.id ?? null,
+      shipping_address_id: shippingAddressId,
+      locale: orderLocale,
       email,
       status: "processing",
       payment_status: "paid",
@@ -148,6 +186,42 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
     currency: (session.currency ?? "gbp").toUpperCase(),
   });
   await sendEmail({ to: email, subject, html });
+
+  // Heads-up for the shop owner that there's a parcel to pack.
+  const { data: settingsRow } = await supabase
+    .from("store_settings")
+    .select("notification_email")
+    .eq("id", 1)
+    .maybeSingle();
+  const adminEmail = settingsRow?.notification_email || process.env.ADMIN_EMAIL;
+  if (adminEmail) {
+    let origin = "https://wayra.life";
+    try {
+      if (session.success_url) origin = new URL(session.success_url).origin;
+    } catch {
+      // keep default
+    }
+    const notification = newOrderAdminNotification({
+      orderId: order.id,
+      email,
+      customerName:
+        shippingDetails?.name ?? session.customer_details?.name ?? null,
+      items: orderItems.map((item) => ({
+        name: item.name_snapshot,
+        qty: item.qty,
+        unitPrice: Number(item.unit_price),
+      })),
+      total,
+      currency: (session.currency ?? "gbp").toUpperCase(),
+      adminUrl: `${origin}/admin/orders/${order.id}`,
+    });
+    await sendEmail({
+      to: adminEmail,
+      subject: notification.subject,
+      html: notification.html,
+      replyTo: email,
+    });
+  }
 
   await supabase.from("payments").insert({
     order_id: order.id,

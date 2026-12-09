@@ -94,7 +94,8 @@
       "delivered": "Delivered",
       "cancelled": "Cancelled",
       "refunded": "Refunded"
-    }
+    },
+    "trackParcel": "Track parcel"
   },
   "footer": {
     "rights": "All rights reserved.",

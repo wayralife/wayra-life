@@ -1,8 +1,18 @@
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getAdminOrder, type AdminOrderAddress } from "@/lib/admin/orders";
+import { STATUS_LABELS, STATUS_STYLES } from "@/lib/admin/order-labels";
+import { getStoreSettings } from "@/lib/settings";
 import { formatMoney } from "@/lib/format";
 import OrderStatusForm from "@/components/admin/OrderStatusForm";
+import ShipmentForm from "@/components/admin/ShipmentForm";
+import AdminNoteForm from "@/components/admin/AdminNoteForm";
+
+const LOCALE_NAMES: Record<string, string> = {
+  en: "English",
+  pl: "Polish",
+  es: "Spanish",
+};
 
 function AddressBlock({
   title,
@@ -20,7 +30,7 @@ function AddressBlock({
         <p className="text-sm text-black/70">
           {address.fullName && (
             <>
-              {address.fullName}
+              <strong className="text-black">{address.fullName}</strong>
               <br />
             </>
           )}
@@ -33,7 +43,9 @@ function AddressBlock({
             </>
           )}
           {address.city}
-          {address.region ? `, ${address.region}` : ""} {address.postcode}
+          {address.region ? `, ${address.region}` : ""}
+          <br />
+          {address.postcode}
           <br />
           {address.country}
           {address.phone && (
@@ -48,17 +60,37 @@ function AddressBlock({
   );
 }
 
+function Panel({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="mt-6 rounded-md border border-black/10 p-4">
+      <h2 className="mb-3 text-sm font-medium text-black/50">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
 export default async function AdminOrderDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const order = await getAdminOrder(id);
+  const [order, settings] = await Promise.all([
+    getAdminOrder(id),
+    getStoreSettings(),
+  ]);
 
   if (!order) {
     notFound();
   }
+
+  const customerKey = encodeURIComponent(order.email.toLowerCase());
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16">
@@ -71,18 +103,59 @@ export default async function AdminOrderDetailPage({
           Order #{order.id.slice(0, 8).toUpperCase()}
         </h1>
         <span className="text-sm text-black/50">
-          {new Date(order.createdAt).toLocaleString()}
+          {new Date(order.createdAt).toLocaleString("en-GB")}
         </span>
       </div>
-      <p className="mt-1 text-black/60">{order.email}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+        <span
+          className={`rounded-full px-2 py-0.5 text-xs ${
+            STATUS_STYLES[order.status] ?? "bg-black/5"
+          }`}
+        >
+          {STATUS_LABELS[order.status] ?? order.status}
+        </span>
+        <Link
+          href={`/admin/customers/${customerKey}`}
+          className="text-black/70 underline"
+        >
+          {order.email}
+        </Link>
+        <span className="text-black/40">
+          Language: {LOCALE_NAMES[order.locale] ?? order.locale}
+        </span>
+      </div>
 
-      <div className="mt-6 rounded-md border border-black/10 p-4">
-        <h2 className="mb-3 text-sm font-medium text-black/50">Status</h2>
+      <Panel title="Shipping">
+        <div className="grid gap-6 sm:grid-cols-[1fr_1.4fr]">
+          <AddressBlock title="Deliver to" address={order.shippingAddress} />
+          <ShipmentForm
+            orderId={order.id}
+            orderStatus={order.status}
+            defaultCarrier={settings.defaultCarrier}
+            customTrackingUrl={order.shipment?.customTrackingUrl ?? null}
+            shipment={
+              order.shipment
+                ? {
+                    carrier: order.shipment.carrier,
+                    trackingNumber: order.shipment.trackingNumber,
+                    trackingUrl: order.shipment.trackingUrl,
+                    shippedAt: order.shipment.shippedAt,
+                    deliveredAt: order.shipment.deliveredAt,
+                  }
+                : null
+            }
+          />
+        </div>
+      </Panel>
+
+      <Panel title="Status">
         <OrderStatusForm orderId={order.id} currentStatus={order.status} />
         <p className="mt-2 text-xs text-black/40">
-          Payment status: {order.paymentStatus}
+          Payment status: {order.paymentStatus}. Setting “Refunded” only
+          records the refund and emails the customer — refund the money
+          itself in the Stripe dashboard.
         </p>
-      </div>
+      </Panel>
 
       <div className="mt-8">
         <h2 className="mb-3 text-lg font-medium">Items</h2>
@@ -91,7 +164,17 @@ export default async function AdminOrderDetailPage({
             {order.items.map((item) => (
               <tr key={item.id} className="border-t border-black/10">
                 <td className="py-2 text-black/70">
-                  {item.name} × {item.qty}
+                  {item.productId ? (
+                    <Link
+                      href={`/admin/products/${item.productId}`}
+                      className="underline"
+                    >
+                      {item.name}
+                    </Link>
+                  ) : (
+                    item.name
+                  )}{" "}
+                  × {item.qty}
                 </td>
                 <td className="py-2 text-right text-black/70">
                   {formatMoney(item.unitPrice * item.qty, order.currency)}
@@ -123,10 +206,15 @@ export default async function AdminOrderDetailPage({
         </div>
       </div>
 
-      <div className="mt-10 grid gap-8 sm:grid-cols-2">
-        <AddressBlock title="Shipping address" address={order.shippingAddress} />
-        <AddressBlock title="Billing address" address={order.billingAddress} />
-      </div>
+      {order.billingAddress && (
+        <div className="mt-10">
+          <AddressBlock title="Billing address" address={order.billingAddress} />
+        </div>
+      )}
+
+      <Panel title="Internal note">
+        <AdminNoteForm orderId={order.id} initialNote={order.adminNote} />
+      </Panel>
     </div>
   );
 }

@@ -94,7 +94,8 @@
       "delivered": "Dostarczone",
       "cancelled": "Anulowane",
       "refunded": "Zwrócone"
-    }
+    },
+    "trackParcel": "Śledź przesyłkę"
   },
   "footer": {
     "rights": "Wszelkie prawa zastrzeżone.",
