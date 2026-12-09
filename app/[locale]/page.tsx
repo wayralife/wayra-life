@@ -31,6 +31,42 @@ function renderStoryBody(body: string) {
     );
 }
 
+function StorySection({
+  story,
+  imageRight = false,
+}: {
+  story: HomeStory;
+  imageRight?: boolean;
+}) {
+  return (
+    <section
+      className={`border-t border-black/10 ${imageRight ? "bg-white" : "bg-[#F6F1E7]"}`}
+    >
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-16 md:grid-cols-2 md:gap-14">
+        {story.imageUrl && (
+          // Plain img, not next/image: set by the admin, any host.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={story.imageUrl}
+            alt=""
+            className={`w-full rounded-lg object-cover md:sticky md:top-8 ${
+              imageRight ? "md:order-2" : ""
+            }`}
+          />
+        )}
+        <div className={story.imageUrl ? undefined : "md:col-span-2"}>
+          {story.title && (
+            <h2 className="mb-6 text-3xl font-semibold tracking-tight">
+              {story.title}
+            </h2>
+          )}
+          {renderStoryBody(story.body ?? "")}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 interface HomeHero {
   heroTitle?: string;
   heroSubtitle?: string;
@@ -64,9 +100,10 @@ export default async function HomePage({
   const { locale } = await params;
   const t = await getTranslations("home");
   const categories = await getShopCategories(locale);
-  const [hero, story] = await Promise.all([
+  const [hero, story, textilesStory] = await Promise.all([
     getContentBlock<HomeHero>("home_hero", locale),
     getContentBlock<HomeStory>("home_story", locale),
+    getContentBlock<HomeStory>("home_story_textiles", locale),
   ]);
 
   const heroTitle = hero?.heroTitle || t("heroTitle");
@@ -206,28 +243,9 @@ export default async function HomePage({
         </section>
       </div>
 
-      {story?.body && (
-        <section className="border-t border-black/10 bg-[#F6F1E7]">
-          <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-16 md:grid-cols-2 md:gap-14">
-            {story.imageUrl && (
-              // Plain img, not next/image: set by the admin, any host.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={story.imageUrl}
-                alt=""
-                className="w-full rounded-lg object-cover md:sticky md:top-8"
-              />
-            )}
-            <div className={story.imageUrl ? undefined : "md:col-span-2"}>
-              {story.title && (
-                <h2 className="mb-6 text-3xl font-semibold tracking-tight">
-                  {story.title}
-                </h2>
-              )}
-              {renderStoryBody(story.body)}
-            </div>
-          </div>
-        </section>
+      {story?.body && <StorySection story={story} />}
+      {textilesStory?.body && (
+        <StorySection story={textilesStory} imageRight />
       )}
     </div>
   );

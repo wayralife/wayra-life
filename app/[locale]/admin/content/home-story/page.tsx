@@ -26,7 +26,7 @@ export default async function AdminHomeStoryContentPage() {
       </Link>
 
       <h1 className="mt-4 mb-2 text-3xl font-semibold">
-        Strona główna — sekcja o ceramice i tekstyliach
+        Strona główna — sekcja o ceramice z Pomaire
       </h1>
       <p className="mb-8 text-sm text-black/50">
         Zmiany widoczne będą od razu po zapisaniu na wayra-life.vercel.app.
