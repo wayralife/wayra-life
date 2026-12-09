@@ -10,6 +10,7 @@ export interface AdminProductListItem {
   status: string;
   sort_order: number;
   name: string;
+  coming_soon: boolean;
 }
 
 export async function getAdminProducts(): Promise<AdminProductListItem[]> {
@@ -17,7 +18,7 @@ export async function getAdminProducts(): Promise<AdminProductListItem[]> {
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id, sku, slug, price, stock_qty, status, sort_order, product_translations(locale, name)"
+      "id, sku, slug, price, stock_qty, status, sort_order, coming_soon, product_translations(locale, name)"
     )
     .order("sort_order")
     .order("created_at", { ascending: false });
@@ -37,6 +38,7 @@ export async function getAdminProducts(): Promise<AdminProductListItem[]> {
       status: row.status,
       sort_order: row.sort_order,
       name: translation?.name ?? row.slug,
+      coming_soon: row.coming_soon === true,
     };
   });
 }
@@ -64,6 +66,7 @@ export async function getLowStockProducts(): Promise<LowStockProduct[]> {
       "id, sku, slug, stock_qty, low_stock_threshold, status, product_translations(locale, name)"
     )
     .neq("status", "archived")
+    .eq("coming_soon", false)
     .order("stock_qty", { ascending: true });
 
   if (error || !data) return [];
@@ -115,6 +118,7 @@ export interface AdminProductDetail {
   price: number;
   sale_price: number | null;
   on_sale: boolean;
+  coming_soon: boolean;
   stock_qty: number;
   status: string;
   featured: boolean;
@@ -131,7 +135,7 @@ export async function getAdminProduct(
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id, sku, slug, price, sale_price, on_sale, stock_qty, status, featured, category_id, sort_order, product_translations(locale, name, description, seo_title, seo_description), product_images(id, url, alt_text, sort_order)"
+      "id, sku, slug, price, sale_price, on_sale, coming_soon, stock_qty, status, featured, category_id, sort_order, product_translations(locale, name, description, seo_title, seo_description), product_images(id, url, alt_text, sort_order)"
     )
     .eq("id", id)
     .maybeSingle();
@@ -164,6 +168,7 @@ export async function getAdminProduct(
     price: Number(row.price),
     sale_price: row.sale_price != null ? Number(row.sale_price) : null,
     on_sale: row.on_sale,
+    coming_soon: row.coming_soon === true,
     stock_qty: row.stock_qty,
     status: row.status,
     featured: row.featured,

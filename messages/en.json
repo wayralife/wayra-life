@@ -25,14 +25,17 @@
     "sku": "SKU",
     "searchPlaceholder": "Search",
     "searchResultsFor": "Search results for \"{query}\"",
-    "noSearchResults": "No products matched your search."
+    "noSearchResults": "No products matched your search.",
+    "comingSoon": "Coming soon"
   },
   "product": {
     "backToShop": "Back to shop",
     "quantity": "Quantity",
     "addedToCart": "Added to cart",
     "cartWip": "Payments are currently in test mode — no real charges are made yet.",
-    "notFound": "This product could not be found."
+    "notFound": "This product could not be found.",
+    "comingSoonNote": "This piece will be available soon. Want to be told when it arrives, or reserve one?",
+    "comingSoonContact": "Send us a message."
   },
   "cart": {
     "title": "Your cart",

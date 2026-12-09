@@ -61,7 +61,7 @@ export default async function ProductPage({
     image: product.images.length > 0 ? product.images : undefined,
     category: product.categoryName ?? undefined,
     brand: { "@type": "Brand", name: SITE_NAME },
-    offers: {
+    offers: product.comingSoon ? undefined : {
       "@type": "Offer",
       url: localizedUrl(locale, `/shop/${encodeURIComponent(product.slug)}`),
       priceCurrency: "GBP",
@@ -107,10 +107,16 @@ export default async function ProductPage({
           </p>
 
           <div className="mt-4 flex items-baseline gap-3">
-            <span className="text-2xl font-semibold">
-              {formatGBP(displayPrice)}
-            </span>
-            {product.onSale && product.salePrice != null && (
+            {product.comingSoon ? (
+              <span className="text-xl font-medium uppercase tracking-wide text-black/60">
+                {tShop("comingSoon")}
+              </span>
+            ) : (
+              <span className="text-2xl font-semibold">
+                {formatGBP(displayPrice)}
+              </span>
+            )}
+            {!product.comingSoon && product.onSale && product.salePrice != null && (
               <span className="text-black/40 line-through">
                 {formatGBP(product.price)}
               </span>
@@ -123,6 +129,14 @@ export default async function ProductPage({
             </p>
           )}
 
+          {product.comingSoon ? (
+            <div className="mt-8 rounded-md border border-black/10 bg-black/[0.02] p-4 text-sm text-black/70">
+              {t("comingSoonNote")}{" "}
+              <Link href="/support" className="underline">
+                {t("comingSoonContact")}
+              </Link>
+            </div>
+          ) : (
           <div className="mt-8">
             <AddToCartButton
               productId={product.id}
@@ -134,6 +148,7 @@ export default async function ProductPage({
             />
             <p className="mt-3 text-xs text-black/50">{t("cartWip")}</p>
           </div>
+          )}
         </div>
       </div>
     </div>

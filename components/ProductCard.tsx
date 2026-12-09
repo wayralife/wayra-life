@@ -34,14 +34,20 @@ export default function ProductCard({ product }: { product: ShopProduct }) {
       <div className="flex flex-1 flex-col gap-1 p-4">
         <h3 className="font-medium">{product.name}</h3>
         <div className="mt-auto flex items-center justify-between pt-2">
-          <span className="font-semibold">{formatGBP(displayPrice)}</span>
-          {product.onSale && product.salePrice != null && (
+          {product.comingSoon ? (
+            <span className="text-sm font-medium uppercase tracking-wide text-black/60">
+              {t("comingSoon")}
+            </span>
+          ) : (
+            <span className="font-semibold">{formatGBP(displayPrice)}</span>
+          )}
+          {!product.comingSoon && product.onSale && product.salePrice != null && (
             <span className="text-xs text-black/40 line-through">
               {formatGBP(product.price)}
             </span>
           )}
         </div>
-        {product.stockQty <= 0 && (
+        {!product.comingSoon && product.stockQty <= 0 && (
           <span className="text-xs text-red-600">{t("outOfStock")}</span>
         )}
       </div>

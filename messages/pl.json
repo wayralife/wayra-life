@@ -25,14 +25,17 @@
     "sku": "SKU",
     "searchPlaceholder": "Szukaj",
     "searchResultsFor": "Wyniki wyszukiwania dla \"{query}\"",
-    "noSearchResults": "Żaden produkt nie pasuje do wyszukiwania."
+    "noSearchResults": "Żaden produkt nie pasuje do wyszukiwania.",
+    "comingSoon": "Wkrótce"
   },
   "product": {
     "backToShop": "Wróć do sklepu",
     "quantity": "Ilość",
     "addedToCart": "Dodano do koszyka",
     "cartWip": "Płatności działają obecnie w trybie testowym — żadne prawdziwe pieniądze nie są jeszcze pobierane.",
-    "notFound": "Nie znaleziono tego produktu."
+    "notFound": "Nie znaleziono tego produktu.",
+    "comingSoonNote": "Ten produkt będzie dostępny wkrótce. Chcesz dostać wiadomość, gdy się pojawi, albo go zarezerwować?",
+    "comingSoonContact": "Napisz do nas."
   },
   "cart": {
     "title": "Twój koszyk",

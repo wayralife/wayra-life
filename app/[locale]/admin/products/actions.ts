@@ -36,6 +36,7 @@ function readCoreFields(formData: FormData) {
       ? Number(formData.get("sale_price"))
       : null,
     on_sale: formData.get("on_sale") === "on",
+    coming_soon: formData.get("coming_soon") === "on",
     stock_qty: Number(formData.get("stock_qty") ?? 0),
     status: String(formData.get("status") ?? "draft"),
     featured: formData.get("featured") === "on",

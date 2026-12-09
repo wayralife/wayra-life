@@ -152,6 +152,14 @@ export default function ProductForm({
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
+              name="coming_soon"
+              defaultChecked={product?.coming_soon}
+            />
+            Coming soon (bez ceny, nie można kupić)
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
               name="featured"
               defaultChecked={product?.featured}
             />

@@ -34,7 +34,7 @@ export async function createCheckoutSession(
 
   const { data: products, error } = await supabase
     .from("products")
-    .select("id, slug, price, sale_price, on_sale, stock_qty, status")
+    .select("id, slug, price, sale_price, on_sale, stock_qty, status, coming_soon")
     .in("id", ids);
 
   if (error || !products || products.length === 0) {
@@ -65,7 +65,7 @@ export async function createCheckoutSession(
 
   for (const item of items) {
     const product = products.find((p) => p.id === item.productId);
-    if (!product || product.status !== "active") continue;
+    if (!product || product.status !== "active" || product.coming_soon) continue;
     if (item.quantity < 1) continue;
 
     const quantity = Math.min(item.quantity, product.stock_qty);

@@ -8,6 +8,7 @@ export interface ShopProduct {
   salePrice: number | null;
   onSale: boolean;
   stockQty: number;
+  comingSoon: boolean;
   categoryId: string | null;
   categorySlug: string | null;
   name: string;
@@ -49,7 +50,7 @@ export async function getShopProducts(
   let query = supabase
     .from("products")
     .select(
-      "id, slug, sku, price, sale_price, on_sale, stock_qty, category_id, categories(slug), product_translations(locale, name, description), product_images(url, alt_text, sort_order)"
+      "id, slug, sku, price, sale_price, on_sale, stock_qty, coming_soon, category_id, categories(slug), product_translations(locale, name, description), product_images(url, alt_text, sort_order)"
     )
     .eq("status", "active")
     .order("sort_order")
@@ -82,6 +83,7 @@ export async function getShopProducts(
       salePrice: row.sale_price ? Number(row.sale_price) : null,
       onSale: row.on_sale,
       stockQty: row.stock_qty,
+      comingSoon: row.coming_soon === true,
       categoryId: row.category_id,
       categorySlug: row.categories?.slug ?? null,
       name: translation?.name ?? row.slug,
@@ -115,7 +117,7 @@ export async function getShopProductBySlug(
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id, slug, sku, price, sale_price, on_sale, stock_qty, category_id, categories(slug, category_translations(locale, name)), product_translations(locale, name, description, seo_title, seo_description), product_images(url, alt_text, sort_order)"
+      "id, slug, sku, price, sale_price, on_sale, stock_qty, coming_soon, category_id, categories(slug, category_translations(locale, name)), product_translations(locale, name, description, seo_title, seo_description), product_images(url, alt_text, sort_order)"
     )
     .eq("slug", slug)
     .eq("status", "active")
@@ -142,6 +144,7 @@ export async function getShopProductBySlug(
     salePrice: row.sale_price ? Number(row.sale_price) : null,
     onSale: row.on_sale,
     stockQty: row.stock_qty,
+    comingSoon: row.coming_soon === true,
     categoryId: row.category_id,
     categorySlug: row.categories?.slug ?? null,
     name: translation?.name ?? row.slug,

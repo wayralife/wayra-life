@@ -40,7 +40,15 @@ export default async function AdminProductsPage() {
                   <td className="py-3 pr-4 text-black/60">{p.sort_order}</td>
                   <td className="py-3 pr-4 font-medium">{p.name}</td>
                   <td className="py-3 pr-4 text-black/60">{p.sku}</td>
-                  <td className="py-3 pr-4">{formatGBP(p.price)}</td>
+                  <td className="py-3 pr-4">
+                    {p.coming_soon ? (
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900">
+                        Coming soon
+                      </span>
+                    ) : (
+                      formatGBP(p.price)
+                    )}
+                  </td>
                   <td className="py-3 pr-4">{p.stock_qty}</td>
                   <td className="py-3 pr-4">
                     <span
