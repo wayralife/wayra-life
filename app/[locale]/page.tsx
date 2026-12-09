@@ -4,7 +4,7 @@ import { pageMetadata, localizedUrl, SITE_NAME, SITE_URL } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getShopCategories, getShopProducts } from "@/lib/products";
+import { getShopProducts } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 import { getContentBlock } from "@/lib/content";
 
@@ -100,11 +100,12 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   const t = await getTranslations("home");
-  const [categories, allProducts] = await Promise.all([
-    getShopCategories(locale),
-    getShopProducts(locale),
-  ]);
-  const featuredProducts = allProducts.slice(0, 8);
+  const allProducts = await getShopProducts(locale);
+  // Homepage shows 2 textiles + 2 clay pieces (first by sort order).
+  const featuredProducts = [
+    ...allProducts.filter((p) => p.categorySlug === "textileria").slice(0, 2),
+    ...allProducts.filter((p) => p.categorySlug === "clay-pottery").slice(0, 2),
+  ];
   const [hero, story, textilesStory] = await Promise.all([
     getContentBlock<HomeHero>("home_hero", locale),
     getContentBlock<HomeStory>("home_story", locale),
@@ -224,41 +225,24 @@ export default async function HomePage({
         </div>
       )}
 
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        <section className={hasBackground ? undefined : "mt-16"}>
-          <h2 className="mb-6 text-center text-sm uppercase tracking-widest text-black/50">
-            {t("categoriesTitle")}
-          </h2>
-          {categories.length > 0 ? (
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-              {categories.map((category) => (
-                <Link
-                  key={category.id}
-                  href={{
-                    pathname: "/shop",
-                    query: { category: category.slug },
-                  }}
-                  className="rounded-lg border border-black/10 p-6 text-center transition hover:border-black/30 hover:shadow-sm"
-                >
-                  {category.name}
-                </Link>
-              ))}
-            </div>
-          ) : null}
-        </section>
-      </div>
-
-      {story?.body && <StorySection story={story} />}
-
       {featuredProducts.length > 0 && (
-        <section className="border-t border-black/10">
+        <section>
           <div className="mx-auto max-w-6xl px-4 py-16">
             <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="text-3xl font-semibold tracking-tight">
                 {t("collectionTitle")}
               </h2>
-              <Link href="/shop" className="text-sm underline">
-                {t("viewAll")} →
+              <Link
+                href="/shop"
+                className="group inline-flex items-center gap-2 rounded-full border border-black/15 px-4 py-2 text-sm transition hover:border-black hover:bg-black hover:text-white"
+              >
+                {t("viewAll")}
+                <span
+                  aria-hidden
+                  className="transition-transform group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -269,6 +253,9 @@ export default async function HomePage({
           </div>
         </section>
       )}
+
+      {story?.body && <StorySection story={story} />}
+
       {textilesStory?.body && (
         <StorySection story={textilesStory} imageRight />
       )}
