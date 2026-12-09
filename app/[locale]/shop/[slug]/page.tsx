@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { localizedUrl, pageMetadata, SITE_NAME, toDescription } from "@/lib/site";
+import { localizedUrl, pageMetadata, SITE_NAME, SITE_URL, toDescription } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -58,7 +58,10 @@ export default async function ProductPage({
     name: product.name,
     sku: product.sku,
     description: toDescription(product.description, 5000) || undefined,
-    image: product.images.length > 0 ? product.images : undefined,
+    image:
+      product.images.length > 0
+        ? product.images.map((url) => (url.startsWith("/") ? `${SITE_URL}${url}` : url))
+        : undefined,
     category: product.categoryName ?? undefined,
     brand: { "@type": "Brand", name: SITE_NAME },
     offers: product.comingSoon ? undefined : {
