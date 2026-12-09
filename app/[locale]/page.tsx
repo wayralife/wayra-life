@@ -89,8 +89,9 @@ export default async function HomePage({
       <JsonLd data={organizationJsonLd} />
       {hasBackground ? (
         // Full-bleed hero: breaks out of any parent max-width so the image
-        // spans edge-to-edge, with the text centered on top of it.
-        <section className="relative flex min-h-[70vh] w-full items-center justify-center overflow-hidden text-center sm:min-h-[80vh]">
+        // spans edge-to-edge, with the text in the upper quarter (over the sky,
+        // keeping the mountains and lake visible).
+        <section className="relative flex min-h-[70vh] w-full items-start justify-center overflow-hidden pt-[10vh] text-center sm:min-h-[80vh] sm:pt-[12vh]">
           {/* Plain img, not next/image: this URL is set by the admin and
               can come from any host. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
