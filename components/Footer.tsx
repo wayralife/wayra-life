@@ -9,16 +9,16 @@ export default async function Footer() {
   const categories = await getShopCategories(locale);
 
   return (
-    <footer className="border-t border-black/10 bg-black/[0.02]">
+    <footer className="bg-[#6E4C26] text-white">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 text-sm sm:grid-cols-4">
         <div>
           <h3 className="mb-3 font-semibold">{t("shopHeading")}</h3>
-          <ul className="flex flex-col gap-2 text-black/60">
+          <ul className="flex flex-col gap-2 text-white/75">
             {categories.slice(0, 4).map((category) => (
               <li key={category.slug}>
                 <Link
                   href={`/shop?category=${category.slug}`}
-                  className="hover:text-black"
+                  className="hover:text-white"
                 >
                   {category.name}
                 </Link>
@@ -29,19 +29,19 @@ export default async function Footer() {
 
         <div>
           <h3 className="mb-3 font-semibold">{t("accountHeading")}</h3>
-          <ul className="flex flex-col gap-2 text-black/60">
+          <ul className="flex flex-col gap-2 text-white/75">
             <li>
-              <Link href="/login" className="hover:text-black">
+              <Link href="/login" className="hover:text-white">
                 {t("login")}
               </Link>
             </li>
             <li>
-              <Link href="/account" className="hover:text-black">
+              <Link href="/account" className="hover:text-white">
                 {t("myAccount")}
               </Link>
             </li>
             <li>
-              <Link href="/login?mode=signup" className="hover:text-black">
+              <Link href="/login?mode=signup" className="hover:text-white">
                 {t("createAccount")}
               </Link>
             </li>
@@ -50,29 +50,29 @@ export default async function Footer() {
 
         <div>
           <h3 className="mb-3 font-semibold">{t("quickLinksHeading")}</h3>
-          <ul className="flex flex-col gap-2 text-black/60">
+          <ul className="flex flex-col gap-2 text-white/75">
             <li>
-              <Link href="/our-story" className="hover:text-black">
+              <Link href="/our-story" className="hover:text-white">
                 {t("aboutUs")}
               </Link>
             </li>
             <li>
-              <Link href="/shipping-policy" className="hover:text-black">
+              <Link href="/shipping-policy" className="hover:text-white">
                 {t("shippingPolicy")}
               </Link>
             </li>
             <li>
-              <Link href="/refund-policy" className="hover:text-black">
+              <Link href="/refund-policy" className="hover:text-white">
                 {t("refundPolicy")}
               </Link>
             </li>
             <li>
-              <Link href="/legal-disclaimer" className="hover:text-black">
+              <Link href="/legal-disclaimer" className="hover:text-white">
                 {t("legalDisclaimer")}
               </Link>
             </li>
             <li>
-              <Link href="/faq" className="hover:text-black">
+              <Link href="/faq" className="hover:text-white">
                 {t("faq")}
               </Link>
             </li>
@@ -81,15 +81,15 @@ export default async function Footer() {
 
         <div>
           <h3 className="mb-3 font-semibold">{t("contactHeading")}</h3>
-          <p className="text-black/60">
-            <a href="mailto:info@wayra.life" className="hover:text-black">
+          <p className="text-white/75">
+            <a href="mailto:info@wayra.life" className="hover:text-white">
               info@wayra.life
             </a>
           </p>
         </div>
       </div>
 
-      <div className="border-t border-black/10 py-6 text-center text-xs text-black/50">
+      <div className="border-t border-white/15 py-6 text-center text-xs text-white/60">
         © {year} WAYRA.life. {t("rights")}
       </div>
     </footer>
