@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 export interface StoreSettings {
   shippingUkStandard: number;
@@ -9,6 +10,7 @@ export interface StoreSettings {
   defaultCarrier: string;
   notificationEmail: string | null;
   collectPhone: boolean;
+  searchIndexing: boolean;
   updatedAt: string | null;
 }
 
@@ -21,6 +23,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   defaultCarrier: "Royal Mail",
   notificationEmail: null,
   collectPhone: true,
+  searchIndexing: false,
   updatedAt: null,
 };
 
@@ -35,7 +38,7 @@ export async function getStoreSettings(): Promise<StoreSettings> {
   const { data } = await supabase
     .from("store_settings")
     .select(
-      "shipping_uk_standard, free_shipping_threshold, shipping_label, delivery_days_min, delivery_days_max, default_carrier, notification_email, collect_phone, updated_at"
+      "shipping_uk_standard, free_shipping_threshold, shipping_label, delivery_days_min, delivery_days_max, default_carrier, notification_email, collect_phone, search_indexing, updated_at"
     )
     .eq("id", 1)
     .maybeSingle();
@@ -54,6 +57,7 @@ export async function getStoreSettings(): Promise<StoreSettings> {
     defaultCarrier: data.default_carrier,
     notificationEmail: data.notification_email,
     collectPhone: data.collect_phone,
+    searchIndexing: data.search_indexing,
     updatedAt: data.updated_at,
   };
 }
@@ -70,4 +74,23 @@ export function shippingCostFor(
     return 0;
   }
   return settings.shippingUkStandard;
+}
+
+/**
+ * Whether search engines may index the site — the "Visible in Google"
+ * switch on the admin Settings page. Read with the cookie-less client so
+ * it works in robots.txt too. Defaults to false (hidden) on any error, so
+ * an unfinished shop is never indexed by accident.
+ */
+export async function getSearchIndexingEnabled(): Promise<boolean> {
+  try {
+    const { data } = await createPublicClient()
+      .from("store_settings")
+      .select("search_indexing")
+      .eq("id", 1)
+      .maybeSingle();
+    return data?.search_indexing === true;
+  } catch {
+    return false;
+  }
 }

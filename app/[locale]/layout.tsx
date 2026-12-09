@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { IS_INDEXABLE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { getSearchIndexingEnabled } from "@/lib/settings";
 import { CartProvider } from "@/lib/cart-context";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -17,12 +18,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
+  const indexable = IS_INDEXABLE && (await getSearchIndexingEnabled());
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: t("siteTitle"), template: `%s | ${SITE_NAME}` },
     description: t("siteDescription"),
     applicationName: SITE_NAME,
-    ...(IS_INDEXABLE ? {} : { robots: { index: false, follow: false } }),
+    ...(indexable ? {} : { robots: { index: false, follow: false } }),
   };
 }
 

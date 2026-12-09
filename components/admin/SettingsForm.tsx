@@ -139,6 +139,35 @@ export default function SettingsForm({
       </section>
 
       <section className="flex flex-col gap-4">
+        <h2 className="text-lg font-medium">Google</h2>
+        <label className="flex items-start gap-3 rounded-md border border-black/10 p-4 text-sm">
+          <input
+            type="checkbox"
+            name="search_indexing"
+            defaultChecked={settings.searchIndexing}
+            className="mt-1"
+          />
+          <span>
+            <span className="font-medium">Visible in Google (search indexing)</span>
+            <span className="mt-1 block text-black/60">
+              Leave OFF until launch — while off, Google and other search
+              engines are asked not to index the site. Turn ON when real
+              products are live and the wayra.life domain is connected.
+            </span>
+            <span
+              className={`mt-2 inline-block rounded-full px-2 py-0.5 text-xs ${
+                settings.searchIndexing
+                  ? "bg-green-100 text-green-900"
+                  : "bg-amber-100 text-amber-900"
+              }`}
+            >
+              {settings.searchIndexing ? "Currently: visible" : "Currently: hidden"}
+            </span>
+          </span>
+        </label>
+      </section>
+
+      <section className="flex flex-col gap-4">
         <h2 className="text-lg font-medium">Notifications</h2>
         <Field
           label="Send shop notifications to"

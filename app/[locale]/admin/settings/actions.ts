@@ -41,6 +41,7 @@ export async function updateStoreSettings(
   const carrier = String(formData.get("default_carrier") ?? "").trim();
   const email = String(formData.get("notification_email") ?? "").trim();
   const collectPhone = formData.get("collect_phone") === "on";
+  const searchIndexing = formData.get("search_indexing") === "on";
 
   if (shippingRate === null || Number.isNaN(shippingRate)) {
     return { ok: false, message: "Shipping price must be a number between 0 and 10,000 (use 0 for free)." };
@@ -72,6 +73,7 @@ export async function updateStoreSettings(
       default_carrier: carrier,
       notification_email: email || null,
       collect_phone: collectPhone,
+      search_indexing: searchIndexing,
       updated_at: new Date().toISOString(),
     })
     .eq("id", 1);
@@ -79,5 +81,7 @@ export async function updateStoreSettings(
   if (error) return { ok: false, message: error.message };
 
   revalidatePath("/[locale]/admin/settings", "page");
+  // Page <meta robots> depends on the "Visible in Google" switch.
+  revalidatePath("/", "layout");
   return { ok: true, message: "Settings saved." };
 }
