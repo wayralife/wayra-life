@@ -57,7 +57,11 @@
     "testModeNote": "Modo de prueba — usa el número de tarjeta 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC de 3 dígitos. No se cobra dinero real.",
     "successTitle": "¡Gracias por tu pedido!",
     "successBody": "Tu pago se realizó correctamente. Hemos recibido tu pedido y nos pondremos en contacto sobre el envío.",
-    "backToCart": "Volver al carrito"
+    "backToCart": "Volver al carrito",
+    "agreeBefore": "Al continuar con el pago aceptas nuestros",
+    "agreeTerms": "Términos y condiciones",
+    "agreeAnd": "y la",
+    "agreePrivacy": "Política de privacidad"
   },
   "support": {
     "title": "¿Tienes preguntas? Envíanos un mensaje",
@@ -116,7 +120,9 @@
     "refundPolicy": "Devoluciones y reembolsos",
     "legalDisclaimer": "Aviso legal",
     "faq": "Preguntas frecuentes",
-    "contactHeading": "Contacto"
+    "contactHeading": "Contacto",
+    "privacyPolicy": "Política de privacidad",
+    "terms": "Términos y condiciones"
   },
   "shippingPolicy": {
     "title": "Política de envío",
@@ -132,7 +138,7 @@
     "title": "Devoluciones y reembolsos",
     "intro": "Según la normativa británica de contratos de consumo (Consumer Contracts Regulations), tienes derecho a cancelar tu pedido en un plazo de 14 días desde su recepción, sin necesidad de justificarlo.",
     "unopenedHeading": "Artículos sin abrir",
-    "unopenedBody": "Los artículos sin usar y en su estado original se pueden devolver en un plazo de 14 días desde la entrega para un reembolso completo. Los gastos de devolución corren a cargo del cliente, salvo que el artículo esté defectuoso o se haya enviado por error. Por favor, embala bien la cerámica para el viaje de vuelta.",
+    "unopenedBody": "Puedes cancelar tu pedido por cualquier motivo en un plazo de 14 días desde que lo recibes —solo escríbenos a info@wayra.life con tu número de pedido— y después devolver los artículos en otros 14 días. Los artículos deben estar sin usar y en su estado original. Reembolsamos el precio y el envío estándar en un plazo de 14 días desde que recibimos los artículos. Los gastos de devolución corren a cargo del cliente, salvo que el artículo esté defectuoso o se haya enviado por error. Embala bien la cerámica para el viaje de vuelta. Encontrarás todos los detalles en nuestros Términos y condiciones.",
     "hygieneHeading": "Piezas artesanales y roturas",
     "hygieneBody": "Cada pieza está hecha a mano, por lo que pequeñas diferencias de forma, color y textura forman parte de su carácter y no son defectos. Si algo llega roto o dañado, contáctanos lo antes posible, idealmente con una foto del artículo y del embalaje — lo reemplazaremos o te devolveremos el dinero.",
     "refundHeading": "Plazo de reembolso",
@@ -155,7 +161,7 @@
     "q3": "¿Qué es la cerámica de Pomaire?",
     "a3": "Pomaire es un pequeño pueblo cerca de Santiago de Chile, famoso por su cerámica de greda, que las familias del lugar elaboran a mano desde hace generaciones. En la página de cada producto indicamos para qué sirve (cocinar, servir o decorar) y cómo cuidarla.",
     "q4": "¿Puedo devolver un producto?",
-    "a4": "Sí — los artículos sin usar se pueden devolver en 14 días desde la entrega. Si algo llega roto, contáctanos y lo reemplazaremos o te devolveremos el dinero. Más detalles en nuestra página de Devoluciones y reembolsos.",
+    "a4": "Sí: puedes cancelar en un plazo de 14 días desde la entrega y después devolver los artículos en otros 14 días. Si algo llega roto, contáctanos y lo reemplazaremos o te devolveremos el dinero. Más detalles en nuestra página de Devoluciones y reembolsos.",
     "q5": "¿Cómo os contacto?",
     "a5": "Escríbenos a info@wayra.life o usa el formulario de contacto en nuestra página de Ayuda."
   },
@@ -169,6 +175,8 @@
     "supportDescription": "¿Preguntas sobre un pedido o un producto? Escribe a WAYRA.life — respondemos por correo.",
     "shippingDescription": "Plazos de entrega, seguimiento y costes de envío de los pedidos de WAYRA.life en el Reino Unido.",
     "refundDescription": "Cómo devolver un artículo o informar de una rotura — 14 días para devolver artículos sin usar.",
-    "legalDescription": "Información importante sobre nuestros productos hechos a mano, sus variaciones naturales y su cuidado."
+    "legalDescription": "Información importante sobre nuestros productos hechos a mano, sus variaciones naturales y su cuidado.",
+    "privacyDescription": "Cómo WAYRA.life recoge, usa y protege tus datos personales, y tus derechos según la ley británica.",
+    "termsDescription": "Las condiciones de compra en WAYRA.life: pedidos, envío, desistimiento de 14 días, devoluciones y productos defectuosos."
   }
 }

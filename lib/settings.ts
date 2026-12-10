@@ -11,6 +11,10 @@ export interface StoreSettings {
   notificationEmail: string | null;
   collectPhone: boolean;
   searchIndexing: boolean;
+  companyName: string | null;
+  companyNumber: string | null;
+  companyAddress: string | null;
+  vatNumber: string | null;
   updatedAt: string | null;
 }
 
@@ -24,6 +28,10 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   notificationEmail: null,
   collectPhone: true,
   searchIndexing: false,
+  companyName: null,
+  companyNumber: null,
+  companyAddress: null,
+  vatNumber: null,
   updatedAt: null,
 };
 
@@ -38,7 +46,7 @@ export async function getStoreSettings(): Promise<StoreSettings> {
   const { data } = await supabase
     .from("store_settings")
     .select(
-      "shipping_uk_standard, free_shipping_threshold, shipping_label, delivery_days_min, delivery_days_max, default_carrier, notification_email, collect_phone, search_indexing, updated_at"
+      "shipping_uk_standard, free_shipping_threshold, shipping_label, delivery_days_min, delivery_days_max, default_carrier, notification_email, collect_phone, search_indexing, company_name, company_number, company_address, vat_number, updated_at"
     )
     .eq("id", 1)
     .maybeSingle();
@@ -58,6 +66,10 @@ export async function getStoreSettings(): Promise<StoreSettings> {
     notificationEmail: data.notification_email,
     collectPhone: data.collect_phone,
     searchIndexing: data.search_indexing,
+    companyName: data.company_name,
+    companyNumber: data.company_number,
+    companyAddress: data.company_address,
+    vatNumber: data.vat_number,
     updatedAt: data.updated_at,
   };
 }

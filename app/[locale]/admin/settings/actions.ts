@@ -42,6 +42,12 @@ export async function updateStoreSettings(
   const email = String(formData.get("notification_email") ?? "").trim();
   const collectPhone = formData.get("collect_phone") === "on";
   const searchIndexing = formData.get("search_indexing") === "on";
+  const text = (name: string, max: number) =>
+    String(formData.get(name) ?? "").trim().slice(0, max) || null;
+  const companyName = text("company_name", 160);
+  const companyNumber = text("company_number", 40);
+  const companyAddress = text("company_address", 400);
+  const vatNumber = text("vat_number", 40);
 
   if (shippingRate === null || Number.isNaN(shippingRate)) {
     return { ok: false, message: "Shipping price must be a number between 0 and 10,000 (use 0 for free)." };
@@ -74,6 +80,10 @@ export async function updateStoreSettings(
       notification_email: email || null,
       collect_phone: collectPhone,
       search_indexing: searchIndexing,
+      company_name: companyName,
+      company_number: companyNumber,
+      company_address: companyAddress,
+      vat_number: vatNumber,
       updated_at: new Date().toISOString(),
     })
     .eq("id", 1);

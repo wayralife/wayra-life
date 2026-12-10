@@ -4,19 +4,9 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale } from "next-intl";
 
-const VISITOR_ID_KEY = "wayra_visitor_id";
-
-function getOrCreateVisitorId(): string {
-  try {
-    const existing = localStorage.getItem(VISITOR_ID_KEY);
-    if (existing) return existing;
-    const id = crypto.randomUUID();
-    localStorage.setItem(VISITOR_ID_KEY, id);
-    return id;
-  } catch {
-    return crypto.randomUUID();
-  }
-}
+// Nothing is stored on the visitor's device (no cookie, no localStorage):
+// the server derives an anonymous visitor code that changes every day, so
+// no cookie-consent banner is needed for these statistics.
 
 export default function PageViewTracker() {
   const pathname = usePathname();
@@ -25,15 +15,12 @@ export default function PageViewTracker() {
   useEffect(() => {
     if (!pathname || pathname.includes("/admin")) return;
 
-    const visitorId = getOrCreateVisitorId();
-
     fetch("/api/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         path: pathname,
         locale,
-        visitorId,
         referrer: document.referrer || null,
       }),
       keepalive: true,

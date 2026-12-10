@@ -139,6 +139,29 @@ export default function SettingsForm({
       </section>
 
       <section className="flex flex-col gap-4">
+        <h2 className="text-lg font-medium">Company details</h2>
+        <p className="-mt-2 text-sm text-black/60">
+          Shown in the footer, Terms &amp; Conditions and Privacy Policy. UK
+          law requires an online shop to show who runs it. Fill in before
+          turning on Google.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Legal name of the business" hint="e.g. WAYRA Ltd, or your full name if a sole trader">
+            <input name="company_name" defaultValue={settings.companyName ?? ""} maxLength={160} className={inputClass} />
+          </Field>
+          <Field label="Company number (Companies House)" hint="Leave empty if a sole trader">
+            <input name="company_number" defaultValue={settings.companyNumber ?? ""} maxLength={40} className={inputClass} />
+          </Field>
+          <Field label="Registered / business address" hint="One line, e.g. 1 High Street, Stockton-on-Tees, TS18 1AA">
+            <input name="company_address" defaultValue={settings.companyAddress ?? ""} maxLength={400} className={inputClass} />
+          </Field>
+          <Field label="VAT number" hint="Leave empty if not VAT-registered">
+            <input name="vat_number" defaultValue={settings.vatNumber ?? ""} maxLength={40} className={inputClass} />
+          </Field>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
         <h2 className="text-lg font-medium">Google</h2>
         <label className="flex items-start gap-3 rounded-md border border-black/10 p-4 text-sm">
           <input

@@ -57,7 +57,11 @@
     "testModeNote": "Test mode — use card number 4242 4242 4242 4242, any future date and any 3-digit CVC. No real money is charged.",
     "successTitle": "Thank you for your order!",
     "successBody": "Your payment was successful. We've received your order and will be in touch about shipping.",
-    "backToCart": "Back to cart"
+    "backToCart": "Back to cart",
+    "agreeBefore": "By continuing to payment you agree to our",
+    "agreeTerms": "Terms & Conditions",
+    "agreeAnd": "and",
+    "agreePrivacy": "Privacy Policy"
   },
   "support": {
     "title": "Got questions? Send us a message",
@@ -116,7 +120,9 @@
     "refundPolicy": "Refund Policy",
     "legalDisclaimer": "Legal Disclaimer",
     "faq": "FAQ",
-    "contactHeading": "Contact Us"
+    "contactHeading": "Contact Us",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms & Conditions"
   },
   "shippingPolicy": {
     "title": "Shipping Policy",
@@ -132,7 +138,7 @@
     "title": "Returns & Refunds",
     "intro": "Under UK Consumer Contracts Regulations, you have the right to cancel your order within 14 days of receiving it, without giving a reason.",
     "unopenedHeading": "Unopened items",
-    "unopenedBody": "Unused items in their original condition can be returned within 14 days of delivery for a full refund. Return postage is paid by the customer unless the item is faulty or was sent in error. Please pack clay pottery securely for the return journey.",
+    "unopenedBody": "You can cancel your order for any reason within 14 days of receiving it — just email us at info@wayra.life with your order number — and then send the items back within a further 14 days. Items should be unused and in their original condition. We refund the price and the standard delivery charge within 14 days of getting the items back. Return postage is paid by the customer unless the item is faulty or was sent in error. Please pack clay pottery securely for the return journey. Full details are in our Terms & Conditions.",
     "hygieneHeading": "Handmade pieces and breakages",
     "hygieneBody": "Every piece is handmade, so small differences in shape, colour and texture are part of its character and not a fault. If anything arrives broken or damaged, please contact us as soon as possible, ideally with a photo of the item and the packaging — we will replace it or refund you.",
     "refundHeading": "Refund timing",
@@ -155,7 +161,7 @@
     "q3": "What is Pomaire pottery?",
     "a3": "Pomaire is a small town near Santiago, Chile, famous for its clay pottery, which local families have made by hand for generations. Each product page says what a piece is for (cooking, serving or decoration) and how to care for it.",
     "q4": "Can I return a product?",
-    "a4": "Yes — unused items can be returned within 14 days of delivery. If something arrives broken, contact us and we will replace it or refund you. See our Returns & Refunds page for details.",
+    "a4": "Yes — you can cancel within 14 days of delivery and then send the items back within a further 14 days. If something arrives broken, contact us and we will replace it or refund you. See our Returns & Refunds page for details.",
     "q5": "How do I contact you?",
     "a5": "Email us at info@wayra.life or use the contact form on our Support page."
   },
@@ -169,6 +175,8 @@
     "supportDescription": "Questions about an order or a product? Contact WAYRA.life — we reply by email.",
     "shippingDescription": "UK delivery times, tracking and costs for WAYRA.life orders.",
     "refundDescription": "How to return an item or report a breakage — 14-day returns on unused items.",
-    "legalDescription": "Important information about our handmade products, natural variations and care."
+    "legalDescription": "Important information about our handmade products, natural variations and care.",
+    "privacyDescription": "How WAYRA.life collects, uses and protects your personal data, and your rights under UK data protection law.",
+    "termsDescription": "The terms that apply when you buy from WAYRA.life: orders, delivery, 14-day cancellation, returns and faulty items."
   }
 }

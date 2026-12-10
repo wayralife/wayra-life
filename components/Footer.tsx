@@ -1,12 +1,27 @@
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getShopCategories } from "@/lib/products";
+import { getStoreSettings } from "@/lib/settings";
+import { legalLabels } from "@/lib/legal-content";
 
 export default async function Footer() {
   const locale = await getLocale();
   const t = await getTranslations("footer");
   const year = new Date().getFullYear();
-  const categories = await getShopCategories(locale);
+  const [categories, settings] = await Promise.all([
+    getShopCategories(locale),
+    getStoreSettings(),
+  ]);
+  const l = legalLabels(locale);
+  // Trader details required for UK online shops (shown once filled in).
+  const companyLine = [
+    settings.companyName,
+    settings.companyNumber && `${l.companyNumber} ${settings.companyNumber}`,
+    settings.companyAddress,
+    settings.vatNumber && `${l.vatNumber} ${settings.vatNumber}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <footer className="bg-[#6E4C26] text-white">
@@ -67,6 +82,16 @@ export default async function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/terms" className="hover:text-white">
+                {t("terms")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy-policy" className="hover:text-white">
+                {t("privacyPolicy")}
+              </Link>
+            </li>
+            <li>
               <Link href="/legal-disclaimer" className="hover:text-white">
                 {t("legalDisclaimer")}
               </Link>
@@ -91,6 +116,7 @@ export default async function Footer() {
 
       <div className="border-t border-white/15 py-6 text-center text-xs text-white/60">
         © {year} WAYRA.life. {t("rights")}
+        {companyLine && <div className="mt-2">{companyLine}</div>}
       </div>
     </footer>
   );

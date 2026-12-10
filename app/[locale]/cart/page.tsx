@@ -96,6 +96,17 @@ export default function CartPage() {
           >
             {t("checkout")}
           </Link>
+          <p className="mt-3 text-center text-xs text-black/50">
+            {t("agreeBefore")}{" "}
+            <Link href="/terms" className="underline">
+              {t("agreeTerms")}
+            </Link>{" "}
+            {t("agreeAnd")}{" "}
+            <Link href="/privacy-policy" className="underline">
+              {t("agreePrivacy")}
+            </Link>
+            .
+          </p>
         </>
       )}
     </div>

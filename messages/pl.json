@@ -57,7 +57,11 @@
     "testModeNote": "Tryb testowy — użyj numeru karty 4242 4242 4242 4242, dowolnej przyszłej daty i dowolnego 3-cyfrowego CVC. Żadne prawdziwe pieniądze nie zostaną pobrane.",
     "successTitle": "Dziękujemy za zamówienie!",
     "successBody": "Twoja płatność się powiodła. Otrzymaliśmy Twoje zamówienie i skontaktujemy się w sprawie wysyłki.",
-    "backToCart": "Wróć do koszyka"
+    "backToCart": "Wróć do koszyka",
+    "agreeBefore": "Przechodząc do płatności, akceptujesz nasz",
+    "agreeTerms": "Regulamin",
+    "agreeAnd": "i",
+    "agreePrivacy": "Politykę prywatności"
   },
   "support": {
     "title": "Masz pytania? Napisz do nas",
@@ -116,7 +120,9 @@
     "refundPolicy": "Zwroty i refundacje",
     "legalDisclaimer": "Informacje prawne",
     "faq": "FAQ",
-    "contactHeading": "Kontakt"
+    "contactHeading": "Kontakt",
+    "privacyPolicy": "Polityka prywatności",
+    "terms": "Regulamin"
   },
   "shippingPolicy": {
     "title": "Polityka wysyłki",
@@ -132,7 +138,7 @@
     "title": "Zwroty i refundacje",
     "intro": "Zgodnie z brytyjskimi przepisami o umowach konsumenckich (Consumer Contracts Regulations), masz prawo odstąpić od umowy w ciągu 14 dni od otrzymania zamówienia, bez podawania przyczyny.",
     "unopenedHeading": "Nieotwarte produkty",
-    "unopenedBody": "Nieużywane produkty w oryginalnym stanie można zwrócić w ciągu 14 dni od dostawy w celu pełnego zwrotu pieniędzy. Koszt odesłania pokrywa klient, chyba że produkt jest wadliwy lub został wysłany przez pomyłkę. Ceramikę prosimy dobrze zabezpieczyć na drogę powrotną.",
+    "unopenedBody": "Możesz anulować zamówienie z dowolnego powodu w ciągu 14 dni od jego otrzymania — wystarczy napisać na info@wayra.life z numerem zamówienia — a następnie odesłać produkty w ciągu kolejnych 14 dni. Produkty powinny być nieużywane i w oryginalnym stanie. Zwracamy cenę i koszt standardowej dostawy w ciągu 14 dni od otrzymania produktów z powrotem. Koszt odesłania pokrywa klient, chyba że produkt jest wadliwy lub został wysłany przez pomyłkę. Ceramikę prosimy dobrze zabezpieczyć na drogę powrotną. Szczegóły znajdziesz w Regulaminie.",
     "hygieneHeading": "Rękodzieło i uszkodzenia",
     "hygieneBody": "Każdy produkt jest robiony ręcznie, więc drobne różnice w kształcie, kolorze i fakturze to jego urok, a nie wada. Jeśli coś dotrze stłuczone lub uszkodzone, napisz do nas jak najszybciej, najlepiej ze zdjęciem produktu i opakowania — wymienimy go albo zwrócimy pieniądze.",
     "refundHeading": "Czas zwrotu pieniędzy",
@@ -155,7 +161,7 @@
     "q3": "Czym jest ceramika z Pomaire?",
     "a3": "Pomaire to małe miasteczko niedaleko Santiago w Chile, słynące z glinianej ceramiki, którą miejscowe rodziny wyrabiają ręcznie od pokoleń. Na stronie każdego produktu piszemy, do czego służy (gotowanie, podawanie lub dekoracja) i jak o niego dbać.",
     "q4": "Czy mogę zwrócić produkt?",
-    "a4": "Tak — nieużywane produkty można zwrócić w ciągu 14 dni od dostawy. Jeśli coś dotrze stłuczone, napisz do nas, a wymienimy produkt lub zwrócimy pieniądze. Szczegóły na stronie Zwroty i refundacje.",
+    "a4": "Tak — możesz anulować zamówienie w ciągu 14 dni od dostawy, a potem odesłać produkty w ciągu kolejnych 14 dni. Jeśli coś dotrze stłuczone, napisz do nas, a wymienimy produkt lub zwrócimy pieniądze. Szczegóły na stronie Zwroty i refundacje.",
     "q5": "Jak się z Wami skontaktować?",
     "a5": "Napisz na info@wayra.life albo skorzystaj z formularza kontaktowego na stronie Pomoc."
   },
@@ -169,6 +175,8 @@
     "supportDescription": "Masz pytanie o zamówienie lub produkt? Napisz do WAYRA.life — odpowiadamy e-mailem.",
     "shippingDescription": "Czas dostawy, śledzenie przesyłek i koszty wysyłki zamówień WAYRA.life w UK.",
     "refundDescription": "Jak zwrócić produkt lub zgłosić uszkodzenie — 14 dni na zwrot nieużywanych produktów.",
-    "legalDescription": "Ważne informacje o naszych ręcznie robionych produktach, naturalnych różnicach i pielęgnacji."
+    "legalDescription": "Ważne informacje o naszych ręcznie robionych produktach, naturalnych różnicach i pielęgnacji.",
+    "privacyDescription": "Jak WAYRA.life zbiera, wykorzystuje i chroni Twoje dane osobowe oraz jakie masz prawa zgodnie z brytyjskim prawem.",
+    "termsDescription": "Zasady zakupów w WAYRA.life: zamówienia, dostawa, 14 dni na odstąpienie, zwroty i reklamacje."
   }
 }
