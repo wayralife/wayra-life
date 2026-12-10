@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -14,6 +15,24 @@ export default function Header() {
   const locale = useLocale();
   const pathname = usePathname();
   const { totalItems, isLoaded } = useCart();
+  // Language menu: opens on hover (desktop) and on tap (phones, which
+  // have no hover). Closes on a tap outside it.
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!langOpen) return;
+    function close(e: MouseEvent | TouchEvent) {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", close);
+    document.addEventListener("touchstart", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("touchstart", close);
+    };
+  }, [langOpen]);
 
   return (
     <header className="border-b border-black/10">
@@ -70,13 +89,36 @@ export default function Header() {
               </span>
             </Link>
 
-            <div className="group relative">
-              <span className="cursor-default select-none font-semibold">
+            <div ref={langRef} className="group relative">
+              <button
+                type="button"
+                onClick={() => setLangOpen((open) => !open)}
+                aria-haspopup="true"
+                aria-expanded={langOpen}
+                aria-label="Change language"
+                className="flex items-center gap-1 rounded-md px-1 py-1 font-semibold"
+              >
                 {locale.toUpperCase()}
-              </span>
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden
+                  className={`h-4 w-4 transition-transform group-hover:rotate-180 ${
+                    langOpen ? "rotate-180" : ""
+                  }`}
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </button>
 
               <div
-                className="invisible absolute right-0 top-full z-20 flex flex-col items-end gap-1 pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100"
+                className={`absolute right-0 top-full z-20 flex flex-col items-end gap-1 pt-2 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 ${
+                  langOpen ? "visible opacity-100" : "invisible opacity-0"
+                }`}
               >
                 <div className="flex flex-col items-end gap-1 rounded-md border border-black/10 bg-white px-3 py-2 shadow-md dark:bg-black">
                   {routing.locales
@@ -86,7 +128,8 @@ export default function Header() {
                         key={loc}
                         href={pathname}
                         locale={loc}
-                        className="text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white"
+                        onClick={() => setLangOpen(false)}
+                        className="px-1 py-1 text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white"
                       >
                         {loc.toUpperCase()}
                       </Link>
