@@ -28,6 +28,7 @@ export default function AccountNavLink() {
   return (
     <Link
       href="/account"
+      aria-label={isSignedIn ? t("account") : t("logIn")}
       className="flex items-center gap-1.5 text-sm whitespace-nowrap"
     >
       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black/80 text-white">
@@ -44,7 +45,10 @@ export default function AccountNavLink() {
           <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" strokeLinecap="round" />
         </svg>
       </span>
-      {isSignedIn ? t("account") : t("logIn")}
+      {/* Label hidden on phones so search, account, cart and language fit on one line. */}
+      <span className="hidden sm:inline">
+        {isSignedIn ? t("account") : t("logIn")}
+      </span>
     </Link>
   );
 }

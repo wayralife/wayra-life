@@ -60,10 +60,10 @@ export default function Header() {
           <Link href="/support">{t("support")}</Link>
         </nav>
 
-        <div className="ml-auto flex flex-wrap items-center gap-4 text-sm">
+        <div className="flex w-full flex-nowrap items-center gap-3 text-sm sm:ml-auto sm:w-auto sm:gap-4">
           <SearchBar />
 
-          <div className="flex items-center gap-5">
+          <div className="flex shrink-0 items-center gap-3 sm:gap-5">
             <AccountNavLink />
 
             <Link href="/cart" className="flex items-center gap-1.5">

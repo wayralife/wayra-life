@@ -18,7 +18,7 @@ export default function SearchBar() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-36 shrink-0 sm:w-48">
+    <form onSubmit={handleSubmit} className="min-w-0 flex-1 sm:w-48 sm:flex-none">
       <div className="flex items-center gap-1.5 rounded-full bg-black/5 px-3 py-1.5">
         <button
           type="submit"
