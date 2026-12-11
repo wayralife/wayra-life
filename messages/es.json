@@ -80,14 +80,37 @@
     "greetingTitle": "¡Hola! ¿Cómo podemos ayudarte?",
     "greetingText": "¿Tienes una pregunta sobre un pedido, el envío o alguna de nuestras piezas de Chile? Escríbenos, estaremos encantados de ayudarte.",
     "emailCardLabel": "Correo electrónico",
-    "emailCardText": "Pedidos, productos, envíos y cualquier otra consulta.",
+    "emailCardText": "Escríbenos con el formulario o pulsa «Escríbenos» para abrir tu correo. Respondemos a todos los mensajes por correo electrónico.",
     "quickTitle": "Respuestas rápidas",
     "linkShipping": "Envíos y entrega",
     "linkReturns": "Devoluciones y reembolsos",
     "linkFaq": "Preguntas frecuentes",
     "linkAccount": "Tus pedidos y seguimiento",
     "formTitle": "Envíanos un mensaje",
-    "heroAlt": "Atardecer en el desierto de Atacama, Chile"
+    "heroAlt": "Atardecer en el desierto de Atacama, Chile",
+    "firstNameLabel": "Nombre",
+    "lastNameLabel": "Apellido",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "phoneLabel": "Teléfono",
+    "optional": "opcional",
+    "topicLabel": "¿Sobre qué es tu mensaje?",
+    "topicPlaceholder": "Elige un tema…",
+    "orderNumberLabel": "Número de pedido",
+    "orderNumberPlaceholder": "p. ej. #0C17523A",
+    "messagePlaceholder": "Cuéntanos cómo podemos ayudarte…",
+    "consent": "Acepto que WAYRA use mis datos para responder a este mensaje, según la <privacy>Política de privacidad</privacy>.",
+    "errorMissing": "Completa todos los campos obligatorios y marca la casilla.",
+    "errorMessageShort": "Escribe un poco más (al menos {min} caracteres).",
+    "errorLinks": "Quita algunos enlaces de tu mensaje.",
+    "emailCardButton": "Escríbenos",
+    "topics": {
+      "order": "Pregunta sobre un pedido",
+      "product": "Pregunta sobre un producto",
+      "shipping": "Envíos y entrega",
+      "returns": "Cancelar o devolver un pedido",
+      "wholesale": "Mayoristas / colaboración",
+      "other": "Otra cosa"
+    }
   },
   "login": {
     "signInTitle": "Iniciar sesión",
@@ -121,7 +144,7 @@
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
-    "email": "info@wayra.life",
+    "email": "Escríbenos",
     "shopHeading": "Tienda",
     "accountHeading": "Tu cuenta",
     "login": "Iniciar sesión",
@@ -151,19 +174,19 @@
     "title": "Devoluciones y reembolsos",
     "intro": "Según la normativa británica de contratos de consumo (Consumer Contracts Regulations), tienes derecho a cancelar tu pedido en un plazo de 14 días desde su recepción, sin necesidad de justificarlo.",
     "unopenedHeading": "Artículos sin abrir",
-    "unopenedBody": "Puedes cancelar tu pedido por cualquier motivo en un plazo de 14 días desde que lo recibes —solo escríbenos a info@wayra.life con tu número de pedido— y después devolver los artículos en otros 14 días. Los artículos deben estar sin usar y en su estado original. Reembolsamos el precio y el envío estándar en un plazo de 14 días desde que recibimos los artículos. Los gastos de devolución corren a cargo del cliente, salvo que el artículo esté defectuoso o se haya enviado por error. Embala bien la cerámica para el viaje de vuelta. Encontrarás todos los detalles en nuestros Términos y condiciones.",
+    "unopenedBody": "Puedes cancelar tu pedido por cualquier motivo en un plazo de 14 días desde que lo recibes —solo escríbenos desde nuestra página de Ayuda con tu número de pedido— y después devolver los artículos en otros 14 días. Los artículos deben estar sin usar y en su estado original. Reembolsamos el precio y el envío estándar en un plazo de 14 días desde que recibimos los artículos. Los gastos de devolución corren a cargo del cliente, salvo que el artículo esté defectuoso o se haya enviado por error. Embala bien la cerámica para el viaje de vuelta. Encontrarás todos los detalles en nuestros Términos y condiciones.",
     "hygieneHeading": "Piezas artesanales y roturas",
     "hygieneBody": "Cada pieza está hecha a mano, por lo que pequeñas diferencias de forma, color y textura forman parte de su carácter y no son defectos. Si algo llega roto o dañado, contáctanos lo antes posible, idealmente con una foto del artículo y del embalaje — lo reemplazaremos o te devolveremos el dinero.",
     "refundHeading": "Plazo de reembolso",
     "refundBody": "Una vez recibamos el artículo devuelto, procuramos procesar el reembolso en un plazo de 14 días.",
-    "contactNote": "¿Preguntas sobre un pedido concreto? Escríbenos a info@wayra.life y te ayudaremos."
+    "contactNote": "¿Preguntas sobre un pedido concreto? Escríbenos desde nuestra página de Ayuda y te ayudaremos."
   },
   "legalDisclaimer": {
     "title": "Aviso legal",
     "body1": "WAYRA.life vende cerámica de greda de Pomaire hecha a mano y textiles de lana de alpaca, elaborados por artesanos independientes en Chile.",
     "body2": "Como cada artículo se hace a mano con materiales naturales, el tamaño, la forma, el color y el acabado pueden variar ligeramente respecto a las fotos. Estas variaciones forman parte de cada pieza y no se consideran defectos.",
     "body3": "En la página de cada producto indicamos para qué está pensada la pieza (por ejemplo, cocinar, servir o decorar) y cómo cuidarla. Sigue estas indicaciones: usar una pieza para algo distinto o exponer la greda a cambios bruscos de temperatura puede dañarla.",
-    "body4": "Si tienes alguna pregunta sobre un producto antes de comprarlo, escríbenos a info@wayra.life y te ayudaremos encantados."
+    "body4": "Si tienes alguna pregunta sobre un producto antes de comprarlo, escríbenos desde nuestra página de Ayuda y te ayudaremos encantados."
   },
   "faq": {
     "title": "Preguntas frecuentes",
@@ -176,7 +199,7 @@
     "q4": "¿Puedo devolver un producto?",
     "a4": "Sí: puedes cancelar en un plazo de 14 días desde la entrega y después devolver los artículos en otros 14 días. Si algo llega roto, contáctanos y lo reemplazaremos o te devolveremos el dinero. Más detalles en nuestra página de Devoluciones y reembolsos.",
     "q5": "¿Cómo os contacto?",
-    "a5": "Escríbenos a info@wayra.life o usa el formulario de contacto en nuestra página de Ayuda."
+    "a5": "Usa el formulario de contacto de nuestra página de Ayuda; te responderemos por correo electrónico."
   },
   "meta": {
     "siteTitle": "WAYRA.life — Cerámica de Pomaire y textiles de alpaca hechos a mano en Chile",

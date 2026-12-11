@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
 import ContactForm from "@/components/ContactForm";
+import EmailUsLink from "@/components/EmailUsLink";
 
 export async function generateMetadata({
   params,
@@ -70,13 +71,23 @@ export default async function SupportPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6E4C26]/70">
               {t("emailCardLabel")}
             </p>
-            <a
-              href="mailto:info@wayra.life"
-              className="mt-2 inline-block text-xl font-semibold text-[#3B2A17] underline-offset-4 hover:underline"
-            >
-              info@wayra.life
-            </a>
             <p className="mt-2 text-black/60">{t("emailCardText")}</p>
+            <EmailUsLink
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#6E4C26]/30 px-5 py-2.5 font-medium text-[#3B2A17] transition hover:bg-[#6E4C26] hover:text-white"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              {t("emailCardButton")}
+            </EmailUsLink>
           </div>
 
           <div className="rounded-3xl border border-[#6E4C26]/15 bg-white p-7">
@@ -100,7 +111,7 @@ export default async function SupportPage() {
         </div>
 
         {/* Right: the form */}
-        <div className="rounded-3xl bg-[#FAF7F2] p-7 sm:p-9">
+        <div id="contact-form" className="scroll-mt-24 rounded-3xl bg-[#FAF7F2] p-7 sm:p-9">
           <h2 className="text-2xl font-semibold text-[#3B2A17] sm:text-3xl">
             {t("formTitle")}
           </h2>

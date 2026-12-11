@@ -137,7 +137,6 @@ export default async function HomePage({
         name: SITE_NAME,
         url: SITE_URL,
         logo: `${SITE_URL}/images/wayra-logo.jpg`,
-        email: "info@wayra.life",
       },
       {
         "@type": "WebSite",

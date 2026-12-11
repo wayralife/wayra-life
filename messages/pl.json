@@ -80,14 +80,37 @@
     "greetingTitle": "¡Hola! W czym możemy pomóc?",
     "greetingText": "Pytanie o zamówienie, dostawę albo któryś z naszych wyrobów z Chile? Napisz — chętnie pomożemy.",
     "emailCardLabel": "Email",
-    "emailCardText": "Zamówienia, produkty, dostawa i wszystko inne.",
+    "emailCardText": "Napisz przez formularz albo kliknij „Napisz do nas”, żeby otworzyć swoją pocztę. Na każdą wiadomość odpowiadamy e-mailem.",
     "quickTitle": "Szybkie odpowiedzi",
     "linkShipping": "Wysyłka i dostawa",
     "linkReturns": "Zwroty i zwrot pieniędzy",
     "linkFaq": "Najczęstsze pytania",
     "linkAccount": "Twoje zamówienia i śledzenie",
     "formTitle": "Wyślij wiadomość",
-    "heroAlt": "Zachód słońca nad pustynią Atakama w Chile"
+    "heroAlt": "Zachód słońca nad pustynią Atakama w Chile",
+    "firstNameLabel": "Imię",
+    "lastNameLabel": "Nazwisko",
+    "emailPlaceholder": "ty@przyklad.pl",
+    "phoneLabel": "Telefon",
+    "optional": "opcjonalnie",
+    "topicLabel": "Czego dotyczy wiadomość?",
+    "topicPlaceholder": "Wybierz temat…",
+    "orderNumberLabel": "Numer zamówienia",
+    "orderNumberPlaceholder": "np. #0C17523A",
+    "messagePlaceholder": "Napisz, w czym możemy pomóc…",
+    "consent": "Zgadzam się, żeby WAYRA użyła moich danych do odpowiedzi na tę wiadomość, zgodnie z <privacy>Polityką prywatności</privacy>.",
+    "errorMissing": "Wypełnij wszystkie wymagane pola i zaznacz zgodę.",
+    "errorMessageShort": "Napisz trochę więcej (co najmniej {min} znaków).",
+    "errorLinks": "Usuń część linków z wiadomości.",
+    "emailCardButton": "Napisz do nas",
+    "topics": {
+      "order": "Pytanie o zamówienie",
+      "product": "Pytanie o produkt",
+      "shipping": "Wysyłka i dostawa",
+      "returns": "Anulowanie lub zwrot zamówienia",
+      "wholesale": "Hurt / współpraca",
+      "other": "Coś innego"
+    }
   },
   "login": {
     "signInTitle": "Zaloguj się",
@@ -121,7 +144,7 @@
   },
   "footer": {
     "rights": "Wszelkie prawa zastrzeżone.",
-    "email": "info@wayra.life",
+    "email": "Napisz do nas",
     "shopHeading": "Sklep",
     "accountHeading": "Twoje konto",
     "login": "Zaloguj się",
@@ -151,19 +174,19 @@
     "title": "Zwroty i refundacje",
     "intro": "Zgodnie z brytyjskimi przepisami o umowach konsumenckich (Consumer Contracts Regulations), masz prawo odstąpić od umowy w ciągu 14 dni od otrzymania zamówienia, bez podawania przyczyny.",
     "unopenedHeading": "Nieotwarte produkty",
-    "unopenedBody": "Możesz anulować zamówienie z dowolnego powodu w ciągu 14 dni od jego otrzymania — wystarczy napisać na info@wayra.life z numerem zamówienia — a następnie odesłać produkty w ciągu kolejnych 14 dni. Produkty powinny być nieużywane i w oryginalnym stanie. Zwracamy cenę i koszt standardowej dostawy w ciągu 14 dni od otrzymania produktów z powrotem. Koszt odesłania pokrywa klient, chyba że produkt jest wadliwy lub został wysłany przez pomyłkę. Ceramikę prosimy dobrze zabezpieczyć na drogę powrotną. Szczegóły znajdziesz w Regulaminie.",
+    "unopenedBody": "Możesz anulować zamówienie z dowolnego powodu w ciągu 14 dni od jego otrzymania — wystarczy napisać do nas przez stronę Pomoc, podając numer zamówienia — a następnie odesłać produkty w ciągu kolejnych 14 dni. Produkty powinny być nieużywane i w oryginalnym stanie. Zwracamy cenę i koszt standardowej dostawy w ciągu 14 dni od otrzymania produktów z powrotem. Koszt odesłania pokrywa klient, chyba że produkt jest wadliwy lub został wysłany przez pomyłkę. Ceramikę prosimy dobrze zabezpieczyć na drogę powrotną. Szczegóły znajdziesz w Regulaminie.",
     "hygieneHeading": "Rękodzieło i uszkodzenia",
     "hygieneBody": "Każdy produkt jest robiony ręcznie, więc drobne różnice w kształcie, kolorze i fakturze to jego urok, a nie wada. Jeśli coś dotrze stłuczone lub uszkodzone, napisz do nas jak najszybciej, najlepiej ze zdjęciem produktu i opakowania — wymienimy go albo zwrócimy pieniądze.",
     "refundHeading": "Czas zwrotu pieniędzy",
     "refundBody": "Po otrzymaniu zwróconego produktu staramy się zrealizować zwrot pieniędzy w ciągu 14 dni.",
-    "contactNote": "Masz pytania o konkretne zamówienie? Napisz na info@wayra.life, pomożemy."
+    "contactNote": "Masz pytania o konkretne zamówienie? Napisz do nas przez stronę Pomoc, pomożemy."
   },
   "legalDisclaimer": {
     "title": "Informacje prawne",
     "body1": "WAYRA.life sprzedaje ręcznie robioną ceramikę z gliny z Pomaire oraz tekstylia z wełny alpaki, tworzone przez niezależnych rzemieślników w Chile.",
     "body2": "Ponieważ każdy produkt powstaje ręcznie z naturalnych materiałów, wymiary, kształt, kolor i wykończenie mogą nieznacznie różnić się od zdjęć. Takie różnice są częścią każdego egzemplarza i nie są uznawane za wady.",
     "body3": "Na stronie każdego produktu podajemy, do czego jest przeznaczony (np. do gotowania, podawania lub dekoracji) i jak o niego dbać. Prosimy stosować się do tych wskazówek — używanie produktu niezgodnie z przeznaczeniem lub gwałtowne zmiany temperatury mogą uszkodzić glinę.",
-    "body4": "Jeśli masz pytania o produkt przed zakupem, napisz na info@wayra.life — chętnie pomożemy."
+    "body4": "Jeśli masz pytania o produkt przed zakupem, napisz do nas przez stronę Pomoc — chętnie pomożemy."
   },
   "faq": {
     "title": "Najczęściej zadawane pytania",
@@ -176,7 +199,7 @@
     "q4": "Czy mogę zwrócić produkt?",
     "a4": "Tak — możesz anulować zamówienie w ciągu 14 dni od dostawy, a potem odesłać produkty w ciągu kolejnych 14 dni. Jeśli coś dotrze stłuczone, napisz do nas, a wymienimy produkt lub zwrócimy pieniądze. Szczegóły na stronie Zwroty i refundacje.",
     "q5": "Jak się z Wami skontaktować?",
-    "a5": "Napisz na info@wayra.life albo skorzystaj z formularza kontaktowego na stronie Pomoc."
+    "a5": "Skorzystaj z formularza kontaktowego na stronie Pomoc — odpowiadamy e-mailem."
   },
   "meta": {
     "siteTitle": "WAYRA.life — ręcznie robiona ceramika z Pomaire i tekstylia z alpaki z Chile",

@@ -1,5 +1,6 @@
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import EmailUsLink from "@/components/EmailUsLink";
 import { getShopCategories } from "@/lib/products";
 import { getStoreSettings } from "@/lib/settings";
 import { legalLabels } from "@/lib/legal-content";
@@ -107,9 +108,20 @@ export default async function Footer() {
         <div>
           <h3 className="mb-3 font-semibold">{t("contactHeading")}</h3>
           <p className="text-white/75">
-            <a href="mailto:info@wayra.life" className="hover:text-white">
-              info@wayra.life
-            </a>
+            <EmailUsLink className="inline-flex items-center gap-2 hover:text-white">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              {t("email")}
+            </EmailUsLink>
           </p>
         </div>
       </div>

@@ -27,7 +27,11 @@ export interface LegalDocument {
 
 type Doc = "privacy" | "terms";
 
-const CONTACT = "info@wayra.life";
+// Contact goes through the form on the Support page (no email address on
+// the site, to keep spam bots from harvesting it).
+const CONTACT_EN = "the contact form on our Support page (wayra.life/support)";
+const CONTACT_PL = "formularz kontaktowy na stronie Support (wayra.life/support)";
+const CONTACT_ES = "el formulario de contacto de nuestra página de Soporte (wayra.life/support)";
 
 const EN: Record<Doc, LegalDocument> = {
   privacy: {
@@ -40,7 +44,7 @@ const EN: Record<Doc, LegalDocument> = {
         paragraphs: [
           "WAYRA.life is run by the business below, which is the data controller for your personal data:",
           COMPANY_BLOCK,
-          `For any question about your data, or to use any of your rights, email us at ${CONTACT}.`,
+          `For any question about your data, or to use any of your rights, contact us through ${CONTACT_EN}.`,
         ],
       },
       {
@@ -80,8 +84,8 @@ const EN: Record<Doc, LegalDocument> = {
       {
         heading: "6. Your rights",
         paragraphs: [
-          "You have the right to ask for a copy of your personal data, to have it corrected, to have it deleted, to restrict or object to how we use it, and to receive it in a portable format. Email us at " +
-            CONTACT +
+          "You have the right to ask for a copy of your personal data, to have it corrected, to have it deleted, to restrict or object to how we use it, and to receive it in a portable format. Contact us through " +
+            CONTACT_EN +
             " and we will reply within one month.",
           "If you are unhappy with how we handle your data, you can complain to the Information Commissioner's Office (ICO) at ico.org.uk. We would appreciate the chance to sort it out with you first.",
         ],
@@ -118,7 +122,7 @@ const EN: Record<Doc, LegalDocument> = {
         paragraphs: [
           "WAYRA.life is run by:",
           COMPANY_BLOCK,
-          `You can contact us at ${CONTACT} or through the contact form on our Support page.`,
+          `You can contact us through ${CONTACT_EN}. We reply by email.`,
         ],
       },
       {
@@ -154,9 +158,9 @@ const EN: Record<Doc, LegalDocument> = {
       {
         heading: "6. Your right to cancel (14 days)",
         paragraphs: [
-          "Under the Consumer Contracts Regulations 2013 you can change your mind and cancel your order, without giving a reason, within 14 days of the day you receive the products. To do so, email us at " +
-            CONTACT +
-            " with your order number.",
+          "Under the Consumer Contracts Regulations 2013 you can change your mind and cancel your order, without giving a reason, within 14 days of the day you receive the products. To do so, contact us through " +
+            CONTACT_EN +
+            " (choose \"Cancel or return an order\") and give your order number. You can also simply reply to your order confirmation email.",
           "You must then send the products back to us within 14 days of telling us you are cancelling. You pay the cost of returning them unless they are faulty or we sent the wrong item. Please pack clay pieces carefully, as items damaged in return transit because of poor packaging may not be refunded in full.",
           "We will refund the price you paid, including the standard delivery charge, within 14 days of receiving the products back (or proof that you have sent them). We may reduce the refund if a product has been used or handled more than is needed to inspect it, as you would in a shop.",
         ],
@@ -210,7 +214,7 @@ const PL: Record<Doc, LegalDocument> = {
         paragraphs: [
           "WAYRA.life prowadzi poniższa firma, która jest administratorem Twoich danych osobowych:",
           COMPANY_BLOCK,
-          `W każdej sprawie dotyczącej Twoich danych, także aby skorzystać ze swoich praw, napisz na ${CONTACT}.`,
+          `W każdej sprawie dotyczącej Twoich danych, także aby skorzystać ze swoich praw, skorzystaj z ${CONTACT_PL}.`,
         ],
       },
       {
@@ -250,8 +254,8 @@ const PL: Record<Doc, LegalDocument> = {
       {
         heading: "6. Twoje prawa",
         paragraphs: [
-          "Masz prawo poprosić o kopię swoich danych, ich poprawienie lub usunięcie, ograniczenie ich wykorzystania lub sprzeciw wobec niego, a także o przekazanie ich w formacie umożliwiającym przeniesienie. Napisz na " +
-            CONTACT +
+          "Masz prawo poprosić o kopię swoich danych, ich poprawienie lub usunięcie, ograniczenie ich wykorzystania lub sprzeciw wobec niego, a także o przekazanie ich w formacie umożliwiającym przeniesienie. Skorzystaj z " +
+            CONTACT_PL +
             ", a odpowiemy w ciągu miesiąca.",
           "Jeśli nie jesteś zadowolony ze sposobu, w jaki traktujemy Twoje dane, możesz złożyć skargę do brytyjskiego urzędu ochrony danych (Information Commissioner's Office, ICO) na ico.org.uk. Będziemy jednak wdzięczni za szansę, by najpierw wyjaśnić sprawę z Tobą.",
         ],
@@ -290,7 +294,7 @@ const PL: Record<Doc, LegalDocument> = {
         paragraphs: [
           "WAYRA.life prowadzi:",
           COMPANY_BLOCK,
-          `Możesz się z nami skontaktować pod adresem ${CONTACT} lub przez formularz na stronie Support.`,
+          `Możesz się z nami skontaktować przez ${CONTACT_PL}. Odpowiadamy e-mailem.`,
         ],
       },
       {
@@ -326,9 +330,9 @@ const PL: Record<Doc, LegalDocument> = {
       {
         heading: "6. Prawo do odstąpienia od umowy (14 dni)",
         paragraphs: [
-          "Zgodnie z Consumer Contracts Regulations 2013 możesz zmienić zdanie i anulować zamówienie bez podawania przyczyny w ciągu 14 dni od dnia otrzymania produktów. Wystarczy napisać na " +
-            CONTACT +
-            ", podając numer zamówienia.",
+          "Zgodnie z Consumer Contracts Regulations 2013 możesz zmienić zdanie i anulować zamówienie bez podawania przyczyny w ciągu 14 dni od dnia otrzymania produktów. Wystarczy skorzystać z " +
+            CONTACT_PL +
+            " (temat „Anulowanie lub zwrot zamówienia”) i podać numer zamówienia. Możesz też po prostu odpowiedzieć na e-mail z potwierdzeniem zamówienia.",
           "Następnie odeślij produkty w ciągu 14 dni od poinformowania nas o odstąpieniu. Koszt odesłania pokrywasz Ty, chyba że produkt jest wadliwy lub wysłaliśmy niewłaściwy. Ceramikę zapakuj starannie — za produkty uszkodzone w drodze powrotnej z powodu złego opakowania zwrot może nie być pełny.",
           "Zwrócimy zapłaconą cenę razem z kosztem standardowej dostawy w ciągu 14 dni od otrzymania produktów (lub dowodu ich odesłania). Możemy obniżyć zwrot, jeśli produkt był używany lub oglądany bardziej, niż jest to potrzebne do sprawdzenia go, jak zrobiłbyś to w sklepie.",
         ],
@@ -382,7 +386,7 @@ const ES: Record<Doc, LegalDocument> = {
         paragraphs: [
           "WAYRA.life está gestionada por la siguiente empresa, responsable del tratamiento de tus datos personales:",
           COMPANY_BLOCK,
-          `Para cualquier consulta sobre tus datos, o para ejercer tus derechos, escríbenos a ${CONTACT}.`,
+          `Para cualquier consulta sobre tus datos, o para ejercer tus derechos, escríbenos mediante ${CONTACT_ES}.`,
         ],
       },
       {
@@ -422,8 +426,8 @@ const ES: Record<Doc, LegalDocument> = {
       {
         heading: "6. Tus derechos",
         paragraphs: [
-          "Tienes derecho a pedir una copia de tus datos personales, a que se corrijan o se eliminen, a limitar su uso u oponerte a él y a recibirlos en un formato portable. Escríbenos a " +
-            CONTACT +
+          "Tienes derecho a pedir una copia de tus datos personales, a que se corrijan o se eliminen, a limitar su uso u oponerte a él y a recibirlos en un formato portable. Escríbenos mediante " +
+            CONTACT_ES +
             " y te responderemos en el plazo de un mes.",
           "Si no estás conforme con el tratamiento de tus datos, puedes reclamar ante la autoridad británica de protección de datos (Information Commissioner's Office, ICO) en ico.org.uk. Aun así, te agradeceríamos que nos dieras primero la oportunidad de resolverlo contigo.",
         ],
@@ -462,7 +466,7 @@ const ES: Record<Doc, LegalDocument> = {
         paragraphs: [
           "WAYRA.life está gestionada por:",
           COMPANY_BLOCK,
-          `Puedes contactarnos en ${CONTACT} o mediante el formulario de nuestra página de Soporte.`,
+          `Puedes contactarnos mediante ${CONTACT_ES}. Respondemos por correo electrónico.`,
         ],
       },
       {
@@ -498,9 +502,9 @@ const ES: Record<Doc, LegalDocument> = {
       {
         heading: "6. Tu derecho de desistimiento (14 días)",
         paragraphs: [
-          "Según las Consumer Contracts Regulations 2013, puedes cambiar de opinión y cancelar tu pedido sin dar ningún motivo en un plazo de 14 días desde el día en que recibes los productos. Para hacerlo, escríbenos a " +
-            CONTACT +
-            " indicando tu número de pedido.",
+          "Según las Consumer Contracts Regulations 2013, puedes cambiar de opinión y cancelar tu pedido sin dar ningún motivo en un plazo de 14 días desde el día en que recibes los productos. Para hacerlo, escríbenos mediante " +
+            CONTACT_ES +
+            " (elige «Cancelar o devolver un pedido») indicando tu número de pedido. También puedes responder al correo de confirmación de tu pedido.",
           "Después debes devolvernos los productos en un plazo de 14 días desde que nos comunicas la cancelación. Los gastos de devolución corren de tu cuenta, salvo que el producto esté defectuoso o te hayamos enviado uno equivocado. Embala bien la cerámica: los artículos dañados en la devolución por un embalaje deficiente podrían no reembolsarse por completo.",
           "Te reembolsaremos el precio pagado, incluido el envío estándar, en un plazo de 14 días desde que recibamos los productos (o una prueba de que los has enviado). Podemos reducir el reembolso si un producto se ha usado o manipulado más de lo necesario para examinarlo, como harías en una tienda.",
         ],
@@ -555,6 +559,7 @@ export const LEGAL_LABELS = {
     vatNumber: "VAT number",
     address: "Address",
     email: "Email",
+    emailUs: "Email us",
     pending: "Full company details will be published here shortly.",
     vatIncluded: "Prices include VAT.",
     vatNotRegistered:
@@ -570,6 +575,7 @@ export const LEGAL_LABELS = {
     vatNumber: "Numer VAT",
     address: "Adres",
     email: "E-mail",
+    emailUs: "Napisz do nas",
     pending: "Pełne dane firmy zostaną tu wkrótce opublikowane.",
     vatIncluded: "Ceny zawierają VAT.",
     vatNotRegistered:
@@ -585,6 +591,7 @@ export const LEGAL_LABELS = {
     vatNumber: "Número de IVA",
     address: "Dirección",
     email: "Correo",
+    emailUs: "Escríbenos",
     pending: "Los datos completos de la empresa se publicarán aquí en breve.",
     vatIncluded: "Los precios incluyen IVA.",
     vatNotRegistered:

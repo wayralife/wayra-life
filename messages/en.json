@@ -80,14 +80,37 @@
     "greetingTitle": "¡Hola! How can we help?",
     "greetingText": "Questions about an order, delivery or one of our pieces from Chile? Write to us — we're happy to help.",
     "emailCardLabel": "Email",
-    "emailCardText": "Orders, products, delivery and anything else.",
+    "emailCardText": "Write to us using the form, or tap “Email us” to open your email app. We reply to every message by email.",
     "quickTitle": "Quick answers",
     "linkShipping": "Shipping & delivery",
     "linkReturns": "Returns & refunds",
     "linkFaq": "FAQ",
     "linkAccount": "Your orders & tracking",
     "formTitle": "Send us a message",
-    "heroAlt": "Sunset over the Atacama Desert, Chile"
+    "heroAlt": "Sunset over the Atacama Desert, Chile",
+    "firstNameLabel": "First name",
+    "lastNameLabel": "Last name",
+    "emailPlaceholder": "you@example.com",
+    "phoneLabel": "Phone",
+    "optional": "optional",
+    "topicLabel": "What is it about?",
+    "topicPlaceholder": "Choose a topic…",
+    "orderNumberLabel": "Order number",
+    "orderNumberPlaceholder": "e.g. #0C17523A",
+    "messagePlaceholder": "Tell us how we can help…",
+    "consent": "I agree that WAYRA may use my details to reply to this message, as described in the <privacy>Privacy Policy</privacy>.",
+    "errorMissing": "Please fill in all required fields and tick the box.",
+    "errorMessageShort": "Please write a little more (at least {min} characters).",
+    "errorLinks": "Please remove some of the links from your message.",
+    "emailCardButton": "Email us",
+    "topics": {
+      "order": "Question about an order",
+      "product": "Question about a product",
+      "shipping": "Shipping & delivery",
+      "returns": "Cancel or return an order",
+      "wholesale": "Wholesale / partnership",
+      "other": "Something else"
+    }
   },
   "login": {
     "signInTitle": "Sign in",
@@ -121,7 +144,7 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "email": "info@wayra.life",
+    "email": "Email us",
     "shopHeading": "Shop",
     "accountHeading": "Your Account",
     "login": "Login",
@@ -151,19 +174,19 @@
     "title": "Returns & Refunds",
     "intro": "Under UK Consumer Contracts Regulations, you have the right to cancel your order within 14 days of receiving it, without giving a reason.",
     "unopenedHeading": "Unopened items",
-    "unopenedBody": "You can cancel your order for any reason within 14 days of receiving it — just email us at info@wayra.life with your order number — and then send the items back within a further 14 days. Items should be unused and in their original condition. We refund the price and the standard delivery charge within 14 days of getting the items back. Return postage is paid by the customer unless the item is faulty or was sent in error. Please pack clay pottery securely for the return journey. Full details are in our Terms & Conditions.",
+    "unopenedBody": "You can cancel your order for any reason within 14 days of receiving it — just send us a message through our Support page with your order number — and then send the items back within a further 14 days. Items should be unused and in their original condition. We refund the price and the standard delivery charge within 14 days of getting the items back. Return postage is paid by the customer unless the item is faulty or was sent in error. Please pack clay pottery securely for the return journey. Full details are in our Terms & Conditions.",
     "hygieneHeading": "Handmade pieces and breakages",
     "hygieneBody": "Every piece is handmade, so small differences in shape, colour and texture are part of its character and not a fault. If anything arrives broken or damaged, please contact us as soon as possible, ideally with a photo of the item and the packaging — we will replace it or refund you.",
     "refundHeading": "Refund timing",
     "refundBody": "Once we receive your returned item, we aim to process your refund within 14 days.",
-    "contactNote": "Questions about a specific order? Contact us at info@wayra.life and we'll help."
+    "contactNote": "Questions about a specific order? Send us a message through our Support page and we'll help."
   },
   "legalDisclaimer": {
     "title": "Legal Disclaimer",
     "body1": "WAYRA.life sells handmade clay pottery from Pomaire and alpaca wool textiles, made by independent artisans in Chile.",
     "body2": "Because every item is made by hand from natural materials, size, shape, colour and finish can vary slightly from the photos. These variations are part of each piece and are not considered defects.",
     "body3": "Each product page states what the piece is intended for (for example cooking, serving or decoration) and how to care for it. Please follow these instructions — using a piece in a way it is not intended for, or exposing clay to sudden temperature changes, may damage it.",
-    "body4": "If you have any questions about a product before buying, contact us at info@wayra.life and we will be happy to help."
+    "body4": "If you have any questions about a product before buying, send us a message through our Support page and we will be happy to help."
   },
   "faq": {
     "title": "Frequently Asked Questions",
@@ -176,7 +199,7 @@
     "q4": "Can I return a product?",
     "a4": "Yes — you can cancel within 14 days of delivery and then send the items back within a further 14 days. If something arrives broken, contact us and we will replace it or refund you. See our Returns & Refunds page for details.",
     "q5": "How do I contact you?",
-    "a5": "Email us at info@wayra.life or use the contact form on our Support page."
+    "a5": "Use the contact form on our Support page — we reply by email."
   },
   "meta": {
     "siteTitle": "WAYRA.life — Handmade Pomaire Pottery & Alpaca Textiles from Chile",

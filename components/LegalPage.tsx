@@ -1,3 +1,4 @@
+import EmailUsLink from "@/components/EmailUsLink";
 import { getStoreSettings } from "@/lib/settings";
 import {
   COMPANY_BLOCK,
@@ -44,16 +45,12 @@ export default async function LegalPage({
       )}
       <br />
       {l.email}:{" "}
-      <a href="mailto:info@wayra.life" className="underline">
-        info@wayra.life
-      </a>
+      <EmailUsLink className="underline">{l.emailUs}</EmailUsLink>
     </address>
   ) : (
     <p className="rounded-md border border-black/10 bg-black/[0.02] p-4">
       WAYRA.life · {l.email}:{" "}
-      <a href="mailto:info@wayra.life" className="underline">
-        info@wayra.life
-      </a>
+      <EmailUsLink className="underline">{l.emailUs}</EmailUsLink>
       <br />
       <span className="text-black/50">{l.pending}</span>
     </p>

@@ -274,6 +274,7 @@ export interface SupportTicketEmailData {
   name: string;
   email: string;
   message: string;
+  topic?: string;
 }
 
 export function supportTicketAdminNotification(
@@ -291,7 +292,9 @@ export function supportTicketAdminNotification(
   </div>`;
 
   return {
-    subject: `New WAYRA contact form message from ${data.name}`,
+    subject: data.topic
+      ? `New WAYRA message: ${data.topic} — ${data.name}`
+      : `New WAYRA contact form message from ${data.name}`,
     html,
   };
 }
