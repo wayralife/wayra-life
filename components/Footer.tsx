@@ -47,11 +47,6 @@ export default async function Footer() {
           <h3 className="mb-3 font-semibold">{t("accountHeading")}</h3>
           <ul className="flex flex-col gap-2 text-white/75">
             <li>
-              <Link href="/login" className="hover:text-white">
-                {t("login")}
-              </Link>
-            </li>
-            <li>
               <Link href="/account" className="hover:text-white">
                 {t("myAccount")}
               </Link>

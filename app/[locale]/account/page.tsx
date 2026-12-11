@@ -1,6 +1,6 @@
 import { NO_INDEX } from "@/lib/site";
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getCustomerOrders } from "@/lib/account";
 import { formatMoney } from "@/lib/format";
@@ -8,7 +8,12 @@ import SignOutButton from "@/components/SignOutButton";
 
 export const metadata = NO_INDEX;
 
-export default async function AccountPage() {
+export default async function AccountPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   const t = await getTranslations("account");
   const supabase = await createClient();
 
@@ -16,19 +21,11 @@ export default async function AccountPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
+  // Not signed in: go straight to the login page (which brings the
+  // customer back here afterwards) instead of an extra "please log in" step.
   if (!user) {
-    return (
-      <div className="mx-auto max-w-md px-4 py-20 text-center">
-        <h1 className="text-3xl font-semibold">{t("title")}</h1>
-        <p className="mt-4 text-black/60">{t("notSignedIn")}</p>
-        <Link
-          href="/login"
-          className="mt-6 inline-block rounded-md bg-black px-6 py-2.5 text-white transition hover:bg-black/80"
-        >
-          {t("signInCta")}
-        </Link>
-      </div>
-    );
+    redirect({ href: "/login", locale });
+    return null;
   }
 
   const orders = await getCustomerOrders(user.id);
