@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Warm, soft serif for headings — self-hosted (no request to Google). */
+@import "@fontsource-variable/fraunces/full.css";
 
 :root {
   --background: #ffffff;
@@ -15,10 +17,27 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Headings everywhere (titles over photos, section titles, product names)
+   use the warm display font. SOFT rounds the letter ends; opsz adapts the
+   shapes to the size. Body text stays plain for easy reading. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    letter-spacing: -0.01em;
+  }
 }

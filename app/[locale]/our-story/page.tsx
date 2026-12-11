@@ -188,7 +188,7 @@ export default async function OurStoryPage({
       <section className="bg-[#F3EBDD]">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:py-20">
           {closing && (
-            <p className="text-3xl font-semibold italic leading-snug text-[#3B2A17] sm:text-4xl">
+            <p className="font-display text-3xl font-semibold italic leading-snug text-[#3B2A17] sm:text-4xl">
               “{closing}”
             </p>
           )}
