@@ -74,7 +74,20 @@
     "success": "Dziękujemy — Twoja wiadomość została wysłana. Odpowiemy na podany adres e-mail.",
     "errorInvalidEmail": "Podaj prawidłowy adres e-mail.",
     "errorGeneric": "Coś poszło nie tak przy wysyłaniu wiadomości — spróbuj ponownie albo napisz do nas bezpośrednio.",
-    "emailNote": "Możesz też napisać bezpośrednio na"
+    "emailNote": "Możesz też napisać bezpośrednio na",
+    "heroTitle": "Kontakt",
+    "eyebrow": "Napisz do WAYRA",
+    "greetingTitle": "¡Hola! W czym możemy pomóc?",
+    "greetingText": "Pytanie o zamówienie, dostawę albo któryś z naszych wyrobów z Chile? Napisz — chętnie pomożemy.",
+    "emailCardLabel": "Email",
+    "emailCardText": "Zamówienia, produkty, dostawa i wszystko inne.",
+    "quickTitle": "Szybkie odpowiedzi",
+    "linkShipping": "Wysyłka i dostawa",
+    "linkReturns": "Zwroty i zwrot pieniędzy",
+    "linkFaq": "Najczęstsze pytania",
+    "linkAccount": "Twoje zamówienia i śledzenie",
+    "formTitle": "Wyślij wiadomość",
+    "heroAlt": "Zachód słońca nad pustynią Atakama w Chile"
   },
   "login": {
     "signInTitle": "Zaloguj się",

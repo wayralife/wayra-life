@@ -16,7 +16,7 @@ export default function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <p className="rounded-md border border-green-600/30 bg-green-50 p-6 text-green-800">
+      <p className="rounded-xl border border-green-600/30 bg-green-50 p-6 text-green-800">
         {t("success")}
       </p>
     );
@@ -34,7 +34,7 @@ export default function ContactForm() {
           name="name"
           type="text"
           required
-          className="w-full rounded-md border border-black/20 px-3 py-2.5 focus:border-black focus:outline-none"
+          className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 focus:border-[#6E4C26] focus:outline-none focus:ring-2 focus:ring-[#6E4C26]/20"
         />
       </div>
 
@@ -47,7 +47,7 @@ export default function ContactForm() {
           name="email"
           type="email"
           required
-          className="w-full rounded-md border border-black/20 px-3 py-2.5 focus:border-black focus:outline-none"
+          className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 focus:border-[#6E4C26] focus:outline-none focus:ring-2 focus:ring-[#6E4C26]/20"
         />
       </div>
 
@@ -60,7 +60,7 @@ export default function ContactForm() {
           name="message"
           required
           rows={6}
-          className="w-full rounded-md border border-black/20 px-3 py-2.5 focus:border-black focus:outline-none"
+          className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 focus:border-[#6E4C26] focus:outline-none focus:ring-2 focus:ring-[#6E4C26]/20"
         />
       </div>
 
@@ -75,7 +75,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="w-fit rounded-md bg-black px-8 py-3 text-white transition hover:bg-black/80 disabled:cursor-not-allowed disabled:bg-black/40"
+        className="w-full rounded-full bg-[#6E4C26] px-8 py-3.5 font-medium text-white transition hover:bg-[#5a3e1f] disabled:cursor-not-allowed disabled:bg-[#6E4C26]/40 sm:w-fit"
       >
         {isPending ? t("sending") : t("submit")}
       </button>

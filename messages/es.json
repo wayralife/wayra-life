@@ -74,7 +74,20 @@
     "success": "Gracias — tu mensaje ha sido enviado. Te responderemos al correo que indicaste.",
     "errorInvalidEmail": "Introduce una dirección de correo válida.",
     "errorGeneric": "Algo salió mal al enviar tu mensaje — inténtalo de nuevo o escríbenos directamente.",
-    "emailNote": "También puedes escribirnos directamente a"
+    "emailNote": "También puedes escribirnos directamente a",
+    "heroTitle": "Contáctanos",
+    "eyebrow": "Contacta con WAYRA",
+    "greetingTitle": "¡Hola! ¿Cómo podemos ayudarte?",
+    "greetingText": "¿Tienes una pregunta sobre un pedido, el envío o alguna de nuestras piezas de Chile? Escríbenos, estaremos encantados de ayudarte.",
+    "emailCardLabel": "Correo electrónico",
+    "emailCardText": "Pedidos, productos, envíos y cualquier otra consulta.",
+    "quickTitle": "Respuestas rápidas",
+    "linkShipping": "Envíos y entrega",
+    "linkReturns": "Devoluciones y reembolsos",
+    "linkFaq": "Preguntas frecuentes",
+    "linkAccount": "Tus pedidos y seguimiento",
+    "formTitle": "Envíanos un mensaje",
+    "heroAlt": "Atardecer en el desierto de Atacama, Chile"
   },
   "login": {
     "signInTitle": "Iniciar sesión",

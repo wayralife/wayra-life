@@ -74,7 +74,20 @@
     "success": "Thanks — your message has been sent. We'll get back to you at the email address you provided.",
     "errorInvalidEmail": "Please enter a valid email address.",
     "errorGeneric": "Something went wrong sending your message — please try again, or email us directly.",
-    "emailNote": "You can also reach us directly at"
+    "emailNote": "You can also reach us directly at",
+    "heroTitle": "Get in touch",
+    "eyebrow": "Contact WAYRA",
+    "greetingTitle": "¡Hola! How can we help?",
+    "greetingText": "Questions about an order, delivery or one of our pieces from Chile? Write to us — we're happy to help.",
+    "emailCardLabel": "Email",
+    "emailCardText": "Orders, products, delivery and anything else.",
+    "quickTitle": "Quick answers",
+    "linkShipping": "Shipping & delivery",
+    "linkReturns": "Returns & refunds",
+    "linkFaq": "FAQ",
+    "linkAccount": "Your orders & tracking",
+    "formTitle": "Send us a message",
+    "heroAlt": "Sunset over the Atacama Desert, Chile"
   },
   "login": {
     "signInTitle": "Sign in",
