@@ -191,5 +191,21 @@
     "legalDescription": "Información importante sobre nuestros productos hechos a mano, sus variaciones naturales y su cuidado.",
     "privacyDescription": "Cómo WAYRA.life recoge, usa y protege tus datos personales, y tus derechos según la ley británica.",
     "termsDescription": "Las condiciones de compra en WAYRA.life: pedidos, envío, desistimiento de 14 días, devoluciones y productos defectuosos."
+  },
+  "ourStory": {
+    "heroEyebrow": "WAYRA.LIFE",
+    "heroAlt": "El puente de Putney sobre el Támesis de noche, Londres",
+    "journeyTitle": "Nuestro camino",
+    "step1Title": "Londres",
+    "step1Text": "Donde nos conocimos, junto al Támesis en Putney.",
+    "step2Title": "Chile",
+    "step2Text": "Las montañas, los desiertos y la artesanía que nos formaron.",
+    "step3Title": "WAYRA",
+    "step3Text": "Piezas hechas a mano en Chile, hasta tu hogar.",
+    "ctaText": "Descubre las piezas que llevan esta historia.",
+    "ctaButton": "Ver la colección",
+    "alt1": "Nosotros dos junto a un salar en el desierto de Atacama, Chile",
+    "alt2": "Calle colorida con banderas y escaleras en Valparaíso, Chile",
+    "alt3": "Volcán nevado sobre un pequeño pueblo del sur de Chile"
   }
 }

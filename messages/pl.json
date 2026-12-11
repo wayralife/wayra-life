@@ -191,5 +191,21 @@
     "legalDescription": "Ważne informacje o naszych ręcznie robionych produktach, naturalnych różnicach i pielęgnacji.",
     "privacyDescription": "Jak WAYRA.life zbiera, wykorzystuje i chroni Twoje dane osobowe oraz jakie masz prawa zgodnie z brytyjskim prawem.",
     "termsDescription": "Zasady zakupów w WAYRA.life: zamówienia, dostawa, 14 dni na odstąpienie, zwroty i reklamacje."
+  },
+  "ourStory": {
+    "heroEyebrow": "WAYRA.LIFE",
+    "heroAlt": "Most Putney nad Tamizą nocą, Londyn",
+    "journeyTitle": "Nasza droga",
+    "step1Title": "Londyn",
+    "step1Text": "Tu się poznaliśmy, nad Tamizą w Putney.",
+    "step2Title": "Chile",
+    "step2Text": "Góry, pustynie i rzemiosło, które nas ukształtowały.",
+    "step3Title": "WAYRA",
+    "step3Text": "Ręcznie robione wyroby z Chile, prosto do Twojego domu.",
+    "ctaText": "Poznaj wyroby, które niosą tę historię.",
+    "ctaButton": "Zobacz kolekcję",
+    "alt1": "My dwoje nad słonym jeziorem na pustyni Atakama w Chile",
+    "alt2": "Kolorowa uliczka z flagami i schodami w Valparaíso, Chile",
+    "alt3": "Ośnieżony wulkan nad małym miasteczkiem na południu Chile"
   }
 }

@@ -191,5 +191,21 @@
     "legalDescription": "Important information about our handmade products, natural variations and care.",
     "privacyDescription": "How WAYRA.life collects, uses and protects your personal data, and your rights under UK data protection law.",
     "termsDescription": "The terms that apply when you buy from WAYRA.life: orders, delivery, 14-day cancellation, returns and faulty items."
+  },
+  "ourStory": {
+    "heroEyebrow": "WAYRA.LIFE",
+    "heroAlt": "Putney Bridge over the River Thames at night, London",
+    "journeyTitle": "Our journey",
+    "step1Title": "London",
+    "step1Text": "Where we met, by the Thames in Putney.",
+    "step2Title": "Chile",
+    "step2Text": "The mountains, deserts and crafts that shaped us.",
+    "step3Title": "WAYRA",
+    "step3Text": "Handmade pieces from Chile, brought to your home.",
+    "ctaText": "Discover the pieces that carry this story.",
+    "ctaButton": "Shop the collection",
+    "alt1": "The two of us at a salt lake in the Atacama Desert, Chile",
+    "alt2": "Colourful street with flags and stairs in Valparaíso, Chile",
+    "alt3": "Snow-capped volcano above a small town in southern Chile"
   }
 }
